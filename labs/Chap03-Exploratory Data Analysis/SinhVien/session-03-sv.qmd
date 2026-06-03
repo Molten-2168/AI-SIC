@@ -1,0 +1,94 @@
+---
+title: "Buổi 03 — Tiền xử lý dữ liệu & Feature Engineering (Sinh viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO2]
+kiem_tra_tren_lop: "Mini case-study (Giải quyết dữ liệu bẩn)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Nhận diện và xử lý dữ liệu thiếu (missing), dữ liệu trùng lặp (duplicate). Học cách tạo ra các đặc trưng mới (Feature Engineering) dựa trên cơ sở Toán học.
+- **Ước lượng thời gian tự học ở nhà:** ~4.5 giờ (Buổi học tích hợp Toán và Code).
+- **Hình thức kiểm tra trên lớp:** Mini case-study. Bạn sẽ phải làm sạch một tập dữ liệu "bẩn" trực tiếp trên lớp.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Khoảng cách Euclidean (để tìm dòng dữ liệu bất thường), Hàm Logarit (để biến đổi dữ liệu lệch).
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với Đề cương gốc (Chương 3 Unit 3 và Chương 2 Unit 2):
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Xử lý Missing Data và Duplicate Data | Chap 3 - 3.3, 3.4 |
+| ⭐⭐⭐ | Hàm Logarit và áp dụng chống lệch dữ liệu (Toán + AI) | Chap 2 - 2.6 & Chap 3 - 3.5 |
+| ⭐⭐ | Khoảng cách Euclidean để tìm Outliers (Toán nền) | Chap 2 - 2.3 |
+| ⭐⭐ | Feature Engineering (Tạo đặc trưng mới) | Chap 3 - 3.5 |
+| ⭐ | Identifying Data Properties | Chap 3 - 3.1, 3.2 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước dưới đây. Không bỏ qua bước nào.
+
+1. **Bước 1: Xử lý Missing Data và Duplicates (Mục 3.3, 3.4)**
+
+   - Xem video: [Handling Missing Data in Pandas](https://www.youtube.com/watch?v=fCMrO_VzeD8)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Làm thế nào để phát hiện và xử lý dữ liệu bị thiếu (NaN) trong Pandas? Giải thích sự khác biệt giữa việc xóa dòng chứa NaN (`dropna`) và điền giá trị thay thế (`fillna`)."*
+   - Tự làm: Tạo bảng dữ liệu có dòng trùng lặp và dùng lệnh `drop_duplicates()` để xóa.
+
+2. **Bước 2: Toán Logarit & Feature Engineering (Mục 3.5)**
+
+   - Xem video: [Logarithms Explained (3Blue1Brown)](https://www.youtube.com/watch?v=cEvgcoyZvB4)
+   - Dùng AI với prompt: *"Trong Machine Learning, tại sao người ta hay dùng hàm Logarit (`np.log`) để biến đổi cột dữ liệu Thu nhập (Income)? Viết code tạo 1 cột 'Log_Income' từ cột 'Income' trong Pandas. Hàm Logarit có tính chất Toán học gì giúp ích cho việc này?"*
+   - Tự làm: Đọc hiểu và lưu lại đoạn giải thích của AI về việc Logarit giúp "nén" các số quá lớn. *(Nguồn Toán: Math for DS — Unit 2.6)*
+
+3. **Bước 3: Khoảng cách Euclidean & Bất thường (Outliers)**
+
+   - Dùng AI với prompt: *"Công thức Toán học của Khoảng cách Euclidean là gì? Nếu coi mỗi khách hàng là một điểm dữ liệu trên hệ trục toạ độ, làm thế nào dùng khoảng cách Euclidean để tìm ra khách hàng có hành vi bất thường (Outlier) so với đám đông?"*
+   - Tự làm: Ghi chú lại công thức Toán và tư duy hình học của khái niệm này. *(Nguồn Toán: Math for DS — Unit 2.3)*
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp video học tập:
+
+- [Handling Missing Data in Pandas](https://www.youtube.com/watch?v=fCMrO_VzeD8)
+- [Logarithms Explained (3Blue1Brown)](https://www.youtube.com/watch?v=cEvgcoyZvB4)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+- Tạo dữ liệu giả chứa giá trị thiếu (NaN) và dùng `fillna(0)` để lấp đầy.
+- Viết code biến đổi một danh sách các con số rất lớn (1.000, 1.000.000, 1.000.000.000) thông qua hàm `np.log10()` và xem kết quả.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Nếu một cột dữ liệu bị thiếu mất 80% số dòng, bạn nên `fillna()` (điền vào) hay `dropna()` (xóa luôn cột đó)? Tại sao?
+2. Tại sao lại KHÔNG NÊN điền giá trị thiếu (Missing data) bằng giá trị Trung bình (Mean) nếu tập dữ liệu có chứa quá nhiều ngoại lai (Outliers)? Nên điền bằng gì thay thế?
+3. Tính chất Toán học nào của hàm Logarit giúp nó có khả năng "kéo" các dữ liệu thu nhập siêu cao về gần với đám đông hơn?
+4. Theo công thức khoảng cách Euclidean, nếu 2 điểm dữ liệu (ví dụ 2 khách hàng) có mọi đặc trưng đều giống hệt nhau thì khoảng cách giữa chúng bằng bao nhiêu?
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Giải thích bằng lời của bạn: "Feature Engineering" (Tạo đặc trưng mới) là gì?
+2. Theo bạn, rủi ro lớn nhất của việc tự ý điền số 0 vào mọi chỗ bị thiếu dữ liệu (NaN) là gì? Lấy một ví dụ thực tế.
+3. 1 câu hỏi hoặc thắc mắc mà bạn muốn giảng viên giải đáp trên lớp.

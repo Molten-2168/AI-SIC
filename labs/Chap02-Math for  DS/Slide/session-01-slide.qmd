@@ -1,0 +1,142 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 01 — Unit 1 & Unit 2: Cơ bản về Toán & Môi trường"
+author: "Giảng viên"
+lang: vi
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    transition: fade
+    footer: "Math for Data Science · Buổi 01"
+    smaller: true
+    scrollable: false
+  pdf:
+    documentclass: beamer
+    classoption: aspectratio=169
+    theme: Madrid
+    colortheme: seahorse
+    fontsize: 10pt
+    toc: false
+    slide-level: 2
+  docx:
+    toc: false
+---
+
+## Mục tiêu bài học
+
+Sau buổi học, sinh viên có thể:
+
+1. Thiết lập được môi trường lập trình Python cơ bản (Anaconda & Jupyter).
+2. Ôn tập và áp dụng các khái niệm Đại số, Hàm số, Tập hợp cơ bản vào Data Science.
+3. Giải thích được ý nghĩa và hình dáng đồ thị của hàm Logarit và hàm Sigmoid.
+
+> **Hình thức kiểm tra buổi này:** Quiz trắc nghiệm nhanh
+
+---
+
+## Bản đồ kiến thức
+
+```text
+Unit 1 & 2: Toán Cơ Bản
+├── Môi trường Lập trình
+│   └── Cài đặt Anaconda & Jupyter   ⭐⭐
+├── Khái niệm cơ bản
+│   ├── Ký hiệu Toán học ($\Sigma$, $\int$)   ⭐
+│   ├── Đại số & Phương trình   ⭐⭐
+│   ├── Dãy số (Cấp số cộng, nhân)   ⭐⭐
+│   └── Tập hợp (Giao, Hợp)   ⭐⭐
+└── Hàm số (Functions)
+    ├── Khái niệm & Đồ thị Hàm số   ⭐⭐⭐
+    ├── Hàm mũ & Hàm Logarit (Tự nhiên $\ln$)   ⭐⭐⭐
+    └── Hàm Sigmoid (Hình chữ S)   ⭐⭐⭐
+```
+
+⭐⭐⭐ Chắc chắn kiểm tra · ⭐⭐ Có thể xuất hiện · ⭐ Tham khảo
+
+---
+
+## Hàm số và Đồ thị
+
+**Định nghĩa:** Hàm số là một "cỗ máy" nhận đầu vào ($x$) và biến đổi thành một đầu ra duy nhất ($y = f(x)$).
+
+**Đặc điểm:**
+1. Có thể biểu diễn bằng biểu thức đại số, ví dụ $y = 2x + 1$.
+2. Đồ thị là tập hợp các điểm $(x, y)$ trên mặt phẳng tọa độ biểu diễn mối quan hệ này.
+
+**Trong Data Science:** 
+Một mô hình Machine Learning thực chất là một "Hàm số" vô cùng phức tạp với hàng triệu biến đầu vào, thay vì chỉ 1 biến $x$.
+
+---
+
+## Hàm Mũ và Hàm Logarit (Log)
+
+**Định nghĩa:** 
+- Hàm mũ: $y = a^x$ (ví dụ: Sự bùng nổ dân số, Lãi kép).
+- Hàm Logarit: $y = \log_a(x)$ là hàm ngược của hàm mũ. Nó cho biết: "Cần mũ bao nhiêu lần để đạt được $x$?".
+
+**Đặc điểm:**
+1. Trong toán học, ta ưu tiên dùng cơ số tự nhiên $e \approx 2.718$ (Hằng số Euler).
+2. Khi đó logarit được gọi là Logarit tự nhiên (Natural Log) và ký hiệu là $\ln(x)$.
+
+**Trong Data Science:** 
+Hàm Logarit được dùng để "thu nhỏ" các khoảng chênh lệch dữ liệu quá lớn (ví dụ thu nhập 10 triệu và 100 tỷ) về một khoảng nhỏ hơn, giúp mô hình học dễ dàng hơn.
+
+---
+
+## Hàm Sigmoid
+
+**Định nghĩa:** Là một hàm số đặc biệt có công thức $S(x) = \frac{1}{1 + e^{-x}}$.
+
+**Đặc điểm:**
+1. Đồ thị có hình chữ S cong mềm mại.
+2. Giá trị đầu ra luôn bị "ép" (squashed) nằm trong khoảng từ 0 đến 1.
+
+**Trong Data Science:** 
+Vì đầu ra luôn nằm trong khoảng $(0, 1)$, nó được dùng để đại diện cho **Xác suất** (Probability) trong các bài toán phân loại nhị phân (Ví dụ: 80% là mèo, 20% là chó).
+
+---
+
+## So sánh: Logarit tự nhiên vs Logarit cơ số 10
+
+| Tiêu chí | Logarit tự nhiên $\ln(x)$ | Logarit thập phân $\log_{10}(x)$ |
+|----------|--------------|--------------| 
+| Cơ số | $e \approx 2.718$ | $10$ |
+| Ứng dụng phổ biến | Toán học giải tích, Machine Learning | Tính độ pH, Cường độ âm thanh (Decibel) |
+| Đạo hàm | Tính đạo hàm rất đẹp và đơn giản ($1/x$) | Tính đạo hàm phức tạp hơn (phải nhân hằng số) |
+
+> ⚠️ Sai lầm phổ biến: Trong các thư viện Python (như `math` hay `numpy`), hàm `log()` mặc định là logarit cơ số $e$ (tức là $\ln$), chứ không phải cơ số 10. Để dùng cơ số 10, phải gọi `log10()`.
+
+---
+
+## Tóm tắt
+
+| Khái niệm | Ứng dụng trong Data Science | 
+|-----------|-----------------| 
+| Khoảng cách Euclidean | Tìm độ tương đồng (ngắn nhất) giữa 2 điểm dữ liệu. | 
+| Cấp số / Tổng $\Sigma$ | Tính tổng chi phí (Loss) của hàng triệu điểm dữ liệu. |
+| Hàm Logarit | Chuẩn hóa dữ liệu có độ phân tán lớn. |
+| Hàm Sigmoid | Biến một số thực bất kỳ thành Xác suất $(0, 1)$. |
+
+---
+
+## Câu hỏi ôn tập
+
+**Remember / Understand:**
+
+1. Khoảng cách Euclidean giữa 2 điểm $A(0,0)$ và $B(3,4)$ là bao nhiêu?
+2. Tại sao hàm Sigmoid lại hoàn hảo để diễn tả xác suất?
+
+**Apply / Analyze:**
+
+3. Nếu truyền $x = 0$ vào hàm Sigmoid $S(x) = \frac{1}{1 + e^{-x}}$, kết quả nhận được là bao nhiêu?
+
+---
+
+## Bài tập về nhà
+
+**File bài tập:** `SinhVien/Exercises/exercise-session-01.md`
+
+**Hình thức kiểm tra trên lớp buổi tới:** Tính toán nhanh & Vấn đáp.
+
+> Hãy chắc chắn bạn đã làm quen với code `numpy` vì nó sẽ xuất hiện nhiều trong buổi 02.

@@ -1,0 +1,55 @@
+---
+title: "Hướng dẫn Giảng viên"
+subtitle: "Buổi 02 — Unit 3 & 4: Vector và Ma trận"
+author: "Giảng viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Trọng tâm kiểm tra trên lớp
+
+- **Kiểm tra (20 phút):** Sinh viên làm bài kiểm tra tính toán nhanh trên giấy (nhân ma trận, tính chuẩn vector, tính chuyển vị).
+- **Trình bày/Vấn đáp (40 phút):** Sinh viên giải thích ý nghĩa hình học của Tích vô hướng (Dot Product) và Ma trận nghịch đảo.
+
+# Phần 2: Các lỗi sai phổ biến của sinh viên (để gài bẫy)
+
+- **Quy tắc kích thước Nhân Ma Trận:** Rất hay nhầm lẫn. *Bẫy:* Bắt sinh viên nhân ma trận $2 \times 3$ với $2 \times 3$. Sinh viên nào cắm đầu vào tính là sai, phải trả lời ngay là "Không nhân được".
+- **Tính giao hoán của Ma Trận:** Sinh viên hay áp dụng tính giao hoán của số học $AB = BA$. *Bẫy:* Hỏi đúng sai: $(AB)^T = A^T B^T$. Đáp án đúng phải là $B^T A^T$.
+- **Sự nhầm lẫn giữa Euclidean và Cosine:** Sinh viên nghĩ hai đo lường này luôn đồng biến.
+
+# Phần 3: Hoạt động trên lớp (Classroom Activities)
+
+1. **Khởi động (20 phút):** Bài tập nhóm nhỏ: Tính tay tích vô hướng của 2 vector và tìm góc giữa chúng.
+2. **Bàn tròn giải Case Study (40 phút):** Gọi 2-3 sinh viên giải thích sự ưu việt của Cosine Similarity trong bài toán Recommendation Systems (Sở thích Netflix/Spotify).
+3. **Thực hành Code (30 phút):** Yêu cầu sinh viên mở Jupyter Notebook, dùng `numpy.dot()` và `numpy.linalg.inv()` để giải lại bài toán đã tính bằng tay. So sánh tốc độ.
+
+# Phần 4: Câu hỏi vấn đáp (theo Bloom's Taxonomy)
+
+**1. Mức độ Nhớ/Hiểu (R/U):**
+- Định nghĩa Norm L2 (Euclidean Norm) của một vector. Khác gì với khoảng cách Euclidean?
+- Ma trận đường chéo (Diagonal Matrix) và Ma trận đơn vị (Identity Matrix) có gì khác nhau?
+
+**2. Mức độ Vận dụng (Ap):**
+- Lên bảng chứng minh bằng ví dụ rằng ma trận nhân không có tính giao hoán ($AB \neq BA$).
+- Tính Cosine của góc giữa hai vector trực giao (Orthogonal). Bằng bao nhiêu?
+
+**3. Mức độ Phân tích/Đánh giá (An/Ev):**
+- Nếu định thức (Determinant) của một ma trận vuông bằng $0$, điều này có ý nghĩa hình học là gì đối với không gian dữ liệu? (Gợi ý: Không gian bị thu hẹp/sụp đổ).
+- Eigenvalues và Eigenvectors có ý nghĩa gì khi ta áp dụng một Linear Transformation (phép biến đổi tuyến tính) lên dữ liệu? Tại sao nó được dùng để giảm chiều dữ liệu (Dimensionality Reduction)?
+
+# Phần 5: Checklist đánh giá sinh viên
+
+- [ ] Tính tay chính xác phép nhân ma trận cơ bản.
+- [ ] Phân biệt được khi nào dùng Cosine Similarity, khi nào dùng Euclidean Distance.
+- [ ] Biết cách chuyển toán học ma trận sang code Numpy.
+
+# Phần 6: Ghi chú cho Giảng viên
+
+- Đảm bảo sinh viên hiểu "Vector" trong Data Science thường là "Đặc trưng" (Features) của 1 dòng dữ liệu (1 khách hàng, 1 ngôi nhà).
+- Eigenvalues/Eigenvectors là một khái niệm rất trừu tượng. Cần dùng phép so sánh hình học (Phép kéo giãn không gian dọc theo trục vector riêng) để sinh viên nắm được trực giác.

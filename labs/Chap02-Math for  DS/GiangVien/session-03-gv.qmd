@@ -1,0 +1,55 @@
+---
+title: "Hướng dẫn Giảng viên"
+subtitle: "Buổi 03 — Unit 5: Giải tích cho Deep Learning"
+author: "Giảng viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Trọng tâm kiểm tra trên lớp
+
+- **Kiểm tra/Vấn đáp (30 phút):** Giảng viên gọi tên ngẫu nhiên sinh viên lên bảng tính đạo hàm bằng Chain Rule (Quy tắc chuỗi) và đạo hàm riêng (Partial Derivatives).
+- **Thảo luận (30 phút):** Thảo luận chuyên sâu về bài toán "Vanishing Gradient" (Tiêu biến đạo hàm) khi sử dụng hàm Sigmoid.
+
+# Phần 2: Các lỗi sai phổ biến của sinh viên (để gài bẫy)
+
+- **Quên đạo hàm lớp trong (Chain Rule):** Khi tính đạo hàm của $f(g(x))$, sinh viên hay quên nhân cho $g'(x)$. *Bẫy:* Cho tính đạo hàm của $e^{-2x}$, sinh viên hay trả lời là $e^{-2x}$ thay vì $-2e^{-2x}$.
+- **Hiểu sai Đạo hàm riêng:** Khi tính đạo hàm theo $x$, sinh viên quên coi $y$ là hằng số và áp dụng sai luật nhân/chia.
+- **Không thuộc bảng công thức cơ bản:** Cốt lõi của Deep Learning là tính đạo hàm nhanh.
+
+# Phần 3: Hoạt động trên lớp (Classroom Activities)
+
+1. **Khởi động (15 phút):** Cho sinh viên viết nhanh bảng 5 công thức đạo hàm cơ bản (Đa thức, Hàm mũ, Hàm log, Hàm lượng giác, Sigmoid).
+2. **Chiến trường Toán học (40 phút):** Chia lớp thành các nhóm 3 người. Giảng viên cho hàm loss (hàm suy giảm) đơn giản $L(w_1, w_2) = (y - (w_1x_1 + w_2x_2))^2$. Yêu cầu các nhóm tính đạo hàm riêng của $L$ theo $w_1$ và $w_2$. Đây là mô phỏng 100% của Gradient Descent.
+3. **Phân tích Case Study (35 phút):** Bàn về đạo hàm hàm Sigmoid cực đại là $0.25$. Phân tích tại sao khi mạng nơ-ron có nhiều lớp, Gradient sẽ tiến về $0$ làm mạng ngừng học.
+
+# Phần 4: Câu hỏi vấn đáp (theo Bloom's Taxonomy)
+
+**1. Mức độ Nhớ/Hiểu (R/U):**
+- Đạo hàm thể hiện ý nghĩa gì trên đồ thị của một hàm số tại một điểm cụ thể?
+- Trong Gradient Descent, "Gradient" chính là gì?
+
+**2. Mức độ Vận dụng (Ap):**
+- Lên bảng tính đạo hàm của hàm số: $f(x) = \ln(x^2 + 1)$.
+- Cho hàm $f(x,y) = x^2 \sin(y)$. Tính $\frac{\partial f}{\partial y}$.
+
+**3. Mức độ Phân tích/Đánh giá (An/Ev):**
+- Nếu tại một điểm, đạo hàm của hàm số $f(x)$ bằng $0$, điều đó có nghĩa là gì đối với thuật toán tìm kiếm cực tiểu (Gradient Descent)?
+- Hàm ReLu (Rectified Linear Unit) có công thức $f(x) = \max(0, x)$. Em hãy tính đạo hàm của hàm này và so sánh với đạo hàm hàm Sigmoid để giải thích tại sao ReLU giải quyết được bài toán Vanishing Gradient.
+
+# Phần 5: Checklist đánh giá sinh viên
+
+- [ ] Tính được đạo hàm các hàm hợp cơ bản một cách chính xác.
+- [ ] Tính được đạo hàm riêng của hàm nhiều biến.
+- [ ] Giải thích được trực giác đằng sau việc dùng đạo hàm để cập nhật trọng số trong Học Sâu (Deep Learning).
+
+# Phần 6: Ghi chú cho Giảng viên
+
+- Đừng làm cho phần Giải tích trở nên đáng sợ. Hãy liên tục nhắc đi nhắc lại: Đạo hàm chỉ đơn giản là "Sự thay đổi của Y khi X thay đổi một chút".
+- Phần 3.2 (Chiến trường Toán học) rất quan trọng để sinh viên hiểu bản chất của Lan truyền ngược (Backpropagation) trước khi bước vào học Deep Learning thực thụ.

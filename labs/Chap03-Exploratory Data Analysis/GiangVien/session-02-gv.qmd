@@ -1,0 +1,60 @@
+---
+title: "Buổi 02 — Khám phá dữ liệu với Pandas (Giảng viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Giảng viên"
+date: today
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: false
+    number-sections: true
+    colorlinks: true
+---
+
+# Mục 1: Thông tin chung
+
+- **Chủ đề:** Cấu trúc dữ liệu Pandas, DataFrame, Gộp bảng, Thống kê mô tả cơ bản.
+- **CLOs đạt được:** CLO2 — Thao tác, làm sạch và tiền xử lý dữ liệu bằng Pandas.
+- **Hình thức kiểm tra trên lớp:** Code review nhóm (Chạy file CSV).
+- **Kiến thức Toán/Phụ trợ lồng ghép:** Khái niệm Thống kê (Mean, Median).
+
+# Mục 2: Trọng tâm định hướng
+
+- Buổi này thuộc nhóm "Code-heavy". Trọng tâm là sinh viên **biết cách dùng AI để sinh code Pandas**, nhưng bắt buộc phải **giải thích được output**.
+- Khuyến khích tư duy phản biện với dữ liệu: "Con số Mean này nói lên điều gì? Có đáng tin không?" thay vì chỉ chạy code ra số là xong.
+
+# Mục 3: Kịch bản kiểm tra trên lớp
+
+1. **Giao đề bài thực tế (15 phút):** GV chuẩn bị sẵn 1 file `sales_data.csv` (có cột Doanh thu cố ý chứa vài dòng giá trị cực lớn). Yêu cầu các nhóm dùng Pandas đọc file và xuất ra bảng thống kê mô tả.
+
+2. **Code Review Nhóm (90 phút):** GV đến từng nhóm kiểm tra màn hình Jupyter Notebook. 
+   - Không kiểm tra cú pháp gõ code (SV được mở AI).
+   - Chỉ chỉ vào màn hình và hỏi: "Tại sao Mean lại lớn gấp 10 lần Median ở cột này?", "Hàm concat em dùng ở dòng 5 hoạt động thế nào?".
+
+3. **Thảo luận (30 phút):** GV đưa ra tình huống: "Bảng nhân viên và bảng phòng ban bị lệch mã ID. Làm sao để gộp (merge) mà không bị mất người nào chưa có phòng ban?" $\rightarrow$ Dẫn vào khái niệm Left Join / Right Join.
+
+# Mục 4: Danh sách câu hỏi vấn đáp sâu
+
+Câu hỏi tập trung vào việc đọc hiểu con số từ lệnh Pandas:
+
+1. Khi em chạy `df.describe()`, làm sao em nhìn vào bảng kết quả đó để đoán được cột dữ liệu này có chứa giá trị ngoại lai (outliers) hay không?
+2. Trong lệnh gộp bảng `pd.merge()`, sự khác nhau giữa `how='inner'` và `how='outer'` về mặt giữ lại hay xóa bỏ dữ liệu là gì?
+3. Pandas Series khác gì so với 1 list bình thường trong Python? Tại sao Pandas lại cần index (chỉ mục)?
+4. Nếu cột "Tuổi" có dạng string (chuỗi văn bản) thay vì dạng số, lệnh `describe()` sẽ trả về những thông số nào thay vì mean/std?
+
+# Mục 5: Các sai lầm phổ biến và cách chữa
+
+- **Sai lầm 1:** Nhầm lẫn giữa Mean (Trung bình) và Median (Trung vị - 50%).
+
+  - *Cách chữa:* Hỏi SV: "Lớp mình có 40 người lương 10 triệu, tự nhiên bác Phạm Nhật Vượng bước vào lớp. Lương trung bình của lớp sẽ bị kéo lên mức tỷ phú, nhưng mức trung vị vẫn là 10 triệu. Dùng số nào mới phản ánh đúng thu nhập của lớp?"
+
+- **Sai lầm 2:** Dùng `pd.concat()` để gộp 2 bảng có cấu trúc khác nhau nhưng lại đặt `axis=0` (gộp dọc) khiến dữ liệu bị sinh ra cột NaN.
+
+  - *Cách chữa:* Quy ước rõ: gộp dọc (`concat axis=0`) chỉ dùng khi 2 bảng có cùng các cột (cùng khuôn); gộp ngang (`merge` hoặc `concat axis=1`) dùng để ráp thêm thông tin cho cùng một đối tượng.
+
+# Mục 6: Tổng kết và giao việc buổi tới
+
+- Nhấn mạnh: Khám phá dữ liệu (EDA) là nghệ thuật đặt câu hỏi với dữ liệu. Code Pandas chỉ là công cụ trả lời.
+- Giao việc: Buổi 3 sẽ học làm sạch dữ liệu bẩn (Missing, Duplicates). Đây là bước khó nhất trong quy trình ML.

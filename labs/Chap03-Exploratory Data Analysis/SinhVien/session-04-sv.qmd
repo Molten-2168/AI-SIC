@@ -1,0 +1,94 @@
+---
+title: "Buổi 04 — Trực quan hóa dữ liệu (Sinh viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO3]
+kiem_tra_tren_lop: "Demo sản phẩm (Vẽ và thuyết trình biểu đồ)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Sử dụng Matplotlib và Seaborn để biến những con số khô khan thành các biểu đồ có khả năng kể chuyện (Data Storytelling). Hiểu cách chọn đúng loại biểu đồ cho từng loại dữ liệu.
+- **Ước lượng thời gian tự học ở nhà:** ~3.5 giờ (Buổi Code-heavy).
+- **Hình thức kiểm tra trên lớp:** Demo sản phẩm (Vẽ và thuyết trình). Bạn dùng AI sinh code vẽ đồ thị và trình bày ý nghĩa kinh doanh của đồ thị đó trước lớp.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Khái niệm Đồ thị hàm số (Toán Unit 2.5) để hiểu bản chất trục toạ độ.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với Đề cương gốc **(Chương 3 Unit 4)**:
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Lựa chọn biểu đồ (Continuous vs Categorical) | 4.2, 4.3 |
+| ⭐⭐⭐ | Trực quan hoá bằng Seaborn (Đẹp, hiện đại) | 4.5 |
+| ⭐⭐ | Khái niệm Toán: Đồ thị hàm số (Trục toạ độ X-Y) | Chap 2 - 2.5 |
+| ⭐⭐ | Trực quan hoá bằng Matplotlib (Tùy biến cao) | 4.4 |
+| ⭐ | Giới thiệu về Data Visualization | 4.1 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước. Ở buổi này, AI đóng vai trò như "Hoạ sĩ", bạn đóng vai trò là "Giám đốc nghệ thuật".
+
+1. **Bước 1: Chọn đúng loại biểu đồ (Mục 4.2, 4.3)**
+
+   - Xem video: [Which Chart to Use for Your Data](https://www.youtube.com/watch?v=F_fGvLz3xI8)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Hãy liệt kê 4 loại biểu đồ phổ biến nhất (Bar chart, Line chart, Scatter plot, Histogram). Giải thích ngắn gọn khi nào nên dùng loại nào. Lấy ví dụ minh hoạ trong ngành bán lẻ."*
+   - Tự làm: Suy nghĩ: Nếu muốn so sánh doanh số 4 quý, bạn dùng biểu đồ gì? (Ghi lại câu trả lời).
+
+2. **Bước 2: Vẽ biểu đồ bằng Seaborn (Mục 4.5)**
+
+   - Xem video: [Seaborn Data Visualization Tutorial](https://www.youtube.com/watch?v=GcXcSZ0gQps)
+   - Dùng AI với prompt: *"Viết code Python dùng thư viện Seaborn để tạo một tập dữ liệu giả về giá nhà (House Price) và diện tích (Area), sau đó vẽ một biểu đồ phân tán (Scatter plot) hiển thị mối quan hệ giữa 2 biến này. Đảm bảo biểu đồ có màu sắc đẹp và có tiêu đề."*
+   - Tự làm: Chạy đoạn code đó trên Jupyter Notebook. Bạn sẽ thấy biểu đồ sinh ra rất đẹp chỉ với vài dòng code.
+
+3. **Bước 3: Bản chất trục Toạ độ (Toán học)**
+
+   - Dùng AI với prompt: *"Liên hệ khái niệm Hệ toạ độ Descartes (Descartes Coordinate System) và Đồ thị hàm số $y=f(x)$ với biểu đồ Scatter Plot. Trục X đại diện cho gì? Trục Y đại diện cho gì?"*
+   - Tự làm: Hiểu rằng mỗi điểm trên biểu đồ Scatter Plot chính là một điểm toạ độ $(x,y)$ trong Toán học. *(Nguồn Toán: Math for DS — Unit 2.5)*
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp video học tập:
+
+- [Which Chart to Use for Your Data](https://www.youtube.com/watch?v=F_fGvLz3xI8)
+- [Seaborn Data Visualization Tutorial](https://www.youtube.com/watch?v=GcXcSZ0gQps)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+- Yêu cầu AI sinh code vẽ biểu đồ Bar Chart hiển thị Top 5 ngôn ngữ lập trình phổ biến nhất. Chạy code và xem biểu đồ.
+- Thử thay đổi màu (parameter `palette`) trong hàm vẽ của Seaborn để ra một biểu đồ mang tông màu mùa thu.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Nếu bạn muốn hiển thị sự thay đổi của giá vàng theo thời gian (từ 2010 đến 2020), loại biểu đồ nào là phù hợp nhất?
+2. Biểu đồ Histogram dùng để làm gì? Nó khác gì so với biểu đồ Bar Chart (Biểu đồ cột) thông thường?
+3. Khi bạn vẽ Scatter Plot thể hiện Diện tích nhà (Trục X) và Giá nhà (Trục Y), nếu các điểm dữ liệu tạo thành một đường chéo hướng lên trên từ trái sang phải, điều đó mang ý nghĩa kinh doanh gì?
+4. Tại sao giới Data Science thường thích dùng Seaborn thay vì chỉ dùng Matplotlib thuần tuý?
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Chụp màn hình (screenshot) biểu đồ Scatter Plot (Giá nhà vs Diện tích) mà bạn đã nhờ AI vẽ và chạy thành công trên máy.
+2. Dưới góc độ người xem, bạn thấy yếu tố nào làm nên một biểu đồ "đẹp và dễ hiểu" (Ví dụ: màu sắc, chú thích, tiêu đề...)?
+3. 1 câu hỏi hoặc thắc mắc mà bạn muốn giảng viên giải đáp trên lớp.

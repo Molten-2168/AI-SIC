@@ -1,0 +1,60 @@
+---
+title: "Buổi 03 — Tiền xử lý dữ liệu & Feature Engineering (Giảng viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Giảng viên"
+date: today
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: false
+    number-sections: true
+    colorlinks: true
+---
+
+# Mục 1: Thông tin chung
+
+- **Chủ đề:** Làm sạch dữ liệu, Missing values, Duplicates, Feature Engineering.
+- **CLOs đạt được:** CLO2 — Thao tác, làm sạch và tiền xử lý dữ liệu bằng Pandas.
+- **Hình thức kiểm tra trên lớp:** Mini case-study (Giải quyết dữ liệu bẩn trực tiếp).
+- **Kiến thức Toán/Phụ trợ lồng ghép:** Hàm Logarit (Logarithmic functions), Khoảng cách (Euclidean Distance).
+
+# Mục 2: Trọng tâm định hướng
+
+- Đây là buổi "Math-integrated". Tiền xử lý dữ liệu là nơi vận dụng Toán học nhiều nhất để biến đổi thông tin.
+- Nhấn mạnh nguyên lý **"Garbage In, Garbage Out"**. Code mô hình có xịn đến đâu mà đưa dữ liệu thiếu/sai vào thì kết quả cũng vứt đi.
+- Hướng dẫn SV giải thích lý do Toán học đằng sau việc sử dụng hàm Logarit trong Feature Engineering.
+
+# Mục 3: Kịch bản kiểm tra trên lớp
+
+1. **Khởi động — Tình huống Toán học (20 phút):** Vẽ lên bảng 2 trục toạ độ. Một bên thể hiện phân phối thu nhập bị lệch (Right-skewed) với vài tỷ phú kéo dài đuôi. GV hỏi: "Làm phép toán gì để biến đường cong này thành hình chuông đối xứng?". Dẫn dắt SV nhớ lại hàm Logarit.
+
+2. **Mini Case-study: Trị dữ liệu bẩn (80 phút):** Giao một file dữ liệu (ví dụ: `house_prices_dirty.csv`) cố ý chứa NaN, duplicated rows, và outlier (ví dụ nhà có diện tích 10000m2).
+   - Yêu cầu SV dùng AI sinh code xử lý, nhưng bắt buộc nhóm trình bày phải giải trình: "Tại sao nhóm chọn điền Median thay vì Mean cho cột Diện tích?".
+
+3. **Thảo luận về Khoảng cách (35 phút):** Đặt câu hỏi: "Làm thế nào hệ thống AI ngân hàng biết giao dịch thẻ tín dụng này là gian lận?". Dùng khái niệm Khoảng cách Euclidean giữa giao dịch hiện tại và cụm giao dịch bình thường trong quá khứ để giải thích logic phát hiện bất thường.
+
+# Mục 4: Danh sách câu hỏi vấn đáp sâu
+
+Kết hợp chặt chẽ giữa Toán và Data:
+
+1. Việc xóa (drop) dòng chứa NaN và việc điền (fill) giá trị vào chỗ NaN có ưu/nhược điểm gì về mặt giữ lại thông tin?
+2. Giải thích theo tính chất Toán học: Tại sao hàm $y = \log(x)$ lại rất phù hợp để biến đổi những cột dữ liệu có dải giá trị dao động từ vài chục đến vài tỷ (ví dụ: giá nhà, thu nhập)?
+3. Nếu em điền tất cả các giá trị NaN bằng con số `0`, em có thể gây ra thảm họa phân tích nào? (Ví dụ: cột độ tuổi của khách hàng bị NaN, em điền 0).
+4. Feature Engineering là "nghệ thuật". Em hãy đề xuất 1 đặc trưng mới (tính toán từ 2 cột cho trước) giúp dự đoán khách hàng có trả nợ hay không, nếu em có cột "Thu nhập hàng tháng" và cột "Khoản nợ hiện tại".
+
+# Mục 5: Các sai lầm phổ biến và cách chữa
+
+- **Sai lầm 1:** Nhắm mắt điền Missing Data bằng `Mean` cho mọi trường hợp.
+
+  - *Cách chữa:* Nhắc lại bài toán "tỷ phú vào lớp" ở Buổi 2. Data có Outliers thì `Mean` bị bóp méo, dùng `Mean` để điền vào chỗ trống sẽ làm sai lệch hoàn toàn dữ liệu. Khuyên dùng `Median`.
+
+- **Sai lầm 2:** Không hiểu vì sao phải scale (chuẩn hoá) dữ liệu trước khi dùng Khoảng cách Euclidean.
+
+  - *Cách chữa:* Hỏi SV: "Cột lương là 10.000.000 VNĐ, cột số con là 2 đứa. Nếu tính khoảng cách Euclidean trực tiếp, con số 10 triệu sẽ nuốt chửng con số 2. Làm sao để giải quyết?". Dẫn dắt tới nhu cầu chuẩn hoá dữ liệu.
+
+# Mục 6: Tổng kết và giao việc buổi tới
+
+- Chốt lại: Xử lý dữ liệu tốn 80% thời gian của một Data Scientist.
+- Buổi 4 sẽ là buổi nhẹ nhàng và "đẹp mắt" nhất: Data Visualization. Yêu cầu SV đọc trước về Matplotlib và Seaborn.

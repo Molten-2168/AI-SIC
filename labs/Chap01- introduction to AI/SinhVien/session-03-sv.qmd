@@ -1,0 +1,108 @@
+---
+title: "Buổi 03 — Kỹ thuật AI nâng cao, Xu hướng & Thị trường (Sinh viên)"
+subtitle: "Artificial Intelligence"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO1, CLO2, CLO3]
+kiem_tra_tren_lop: "Báo cáo tiến độ — Lightning talk 3 phút/nhóm"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Hiểu bức tranh tổng quan về các kỹ thuật AI hiện đại (Edge AI, GenAI, RL, XAI, Autonomous Systems) và xu hướng ứng dụng trong các ngành Tài chính, Y tế, Nông nghiệp, Chính phủ. Nắm được lộ trình toàn bộ môn học.
+- **Ước lượng thời gian tự học ở nhà:** ~3 giờ.
+- **Hình thức kiểm tra trên lớp:** Báo cáo tiến độ — Lightning talk 3 phút/nhóm. Bạn sẽ **không** được nghe giảng lại lý thuyết.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Không có — buổi này là tổng quan công nghệ và thị trường.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc **(Unit 3 Mục 3.1 – 3.6, Unit 4 Mục 4.1 – 4.6, Unit 5 Mục 5.1 – 5.2)**:
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Generative AI (AI tạo sinh) — nguyên lý, ví dụ, ứng dụng | 3.5 |
+| ⭐⭐⭐ | Reinforcement Learning (Học tăng cường) và RLHF | 3.4 |
+| ⭐⭐⭐ | XAI (Explainable AI) — tại sao cần, ứng dụng trong tài chính/y tế | 3.6 |
+| ⭐⭐ | Edge AI — phân biệt với Cloud AI, ưu điểm | 3.1 |
+| ⭐⭐ | Medical AI & Robotics, Autonomous Systems | 3.2 – 3.3 |
+| ⭐⭐ | AI trong Tài chính, Y tế, Nông nghiệp, Chính phủ | 4.3 – 4.6 |
+| ⭐ | AI Trends, AI Markets toàn cầu | 4.1 – 4.2 |
+| ⭐ | Course Roadmap — lộ trình toàn môn học | 5.1 – 5.2 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước dưới đây. Không bỏ qua bước nào.
+
+1. **Bước 1: Generative AI và Reinforcement Learning (Mục 3.4 – 3.5)**
+
+   - Xem video: [What is Generative AI? — Google Cloud](https://www.youtube.com/watch?v=NRmAXDWJVnU) và [Reinforcement Learning in 5 Minutes — Simplilearn](https://www.youtube.com/watch?v=JgvyzIkgxF0)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Hãy tóm tắt sự khác biệt cơ bản giữa AI tạo sinh (Generative AI) và Học tăng cường (Reinforcement Learning). Lấy ví dụ cụ thể trong lĩnh vực tài chính và y tế cho mỗi loại."*
+   - Thực hành: Yêu cầu AI giải thích RLHF (Reinforcement Learning from Human Feedback) đóng vai trò gì trong việc tạo ra ChatGPT — ghi lại bằng lời của bạn.
+
+2. **Bước 2: XAI và Edge AI (Mục 3.1 + 3.6)**
+
+   - Xem video: [Explainable AI Explained — IBM Technology](https://www.youtube.com/watch?v=OZJ1IgSgP9E) và [What is Edge Computing? — Fireship](https://www.youtube.com/watch?v=3hScMLH7B4o)
+   - Dùng AI với prompt: *"Giải thích Explainable AI (XAI) là gì và tại sao ngân hàng hoặc bệnh viện vô cùng cần công nghệ này. Phân biệt Edge AI và Cloud AI — khi nào nên dùng cái nào?"*
+   - Thực hành: Yêu cầu AI phân tích rủi ro nếu một bệnh viện dùng hệ thống chuẩn đoán AI dạng "Hộp đen" (Black box) thay vì XAI — ghi lại ít nhất 3 rủi ro cụ thể.
+
+3. **Bước 3: AI theo ngành — Xu hướng và Thị trường (Unit 4)**
+
+   - Đọc lướt Unit 4 trong đề cương.
+   - Dùng AI với prompt: *"Hãy mô tả cụ thể 2–3 ứng dụng AI thực tế trong từng ngành: Tài chính (phát hiện gian lận, sinh trắc học), Y tế (chuẩn đoán ảnh, cảm biến sinh học), Nông nghiệp (IoT, nông nghiệp thông minh), Chính phủ (dịch vụ số, Human-in-the-loop). Cho biết xu hướng nào đang tăng trưởng nhanh nhất."*
+   - Thực hành: Chọn 1 ngành bạn quan tâm nhất và hỏi AI về 1 dự án AI thực tế đã triển khai tại Việt Nam hoặc Đông Nam Á trong ngành đó.
+
+4. **Bước 4: Course Roadmap — Định hướng toàn môn (Unit 5)**
+
+   - Xem lướt Unit 5 trong đề cương.
+   - Dùng AI với prompt: *"Dựa trên danh sách các chương học về AI này [liệt kê tên các chương], hãy giúp tôi hiểu luồng kiến thức: chương nào cần học trước chương nào? Kiến thức nào là nền tảng quan trọng nhất?"*
+
+5. **Bước 5: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi. Nếu không trả lời được, hãy quay lại Bước tương ứng.
+
+6. **Bước 6: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp tất cả video học tập cho buổi này:
+
+- [What is Generative AI? — Google Cloud](https://www.youtube.com/watch?v=NRmAXDWJVnU)
+- [Reinforcement Learning in 5 Minutes — Simplilearn](https://www.youtube.com/watch?v=JgvyzIkgxF0)
+- [Explainable AI Explained — IBM Technology](https://www.youtube.com/watch?v=OZJ1IgSgP9E)
+- [What is Edge Computing? — Fireship](https://www.youtube.com/watch?v=3hScMLH7B4o)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+Thực hiện trong quá trình tự học:
+
+- Yêu cầu AI giải thích RLHF bằng lời đơn giản — ghi lại cách giải thích đó bằng chính lời của bạn.
+- Nhờ AI phân tích ít nhất 3 rủi ro của việc dùng AI dạng Black box trong y tế.
+- Chọn 1 ngành quan tâm và hỏi AI về 1 dự án AI thực tế ở Việt Nam/Đông Nam Á trong ngành đó.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Edge AI giúp giải quyết vấn đề gì liên quan đến kết nối internet và độ trễ so với Cloud AI (AI trên đám mây)?
+2. RLHF (Reinforcement Learning from Human Feedback) đóng vai trò gì trong việc tạo ra ChatGPT? Tại sao cần phản hồi của con người?
+3. Tại sao "Synthetic Data" (Dữ liệu tổng hợp nhân tạo) lại hữu ích khi huấn luyện mô hình AI trong y tế — nơi dữ liệu bệnh nhân thật bị bảo mật?
+4. Một ngân hàng muốn triển khai AI phê duyệt khoản vay. Tại sao họ nên dùng XAI thay vì mô hình Black box? Kể ít nhất 2 lý do cụ thể.
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Chọn 1 ngành (Tài chính, Y tế, hoặc Nông nghiệp) và mô tả ngắn gọn 1 ứng dụng AI mà bạn thấy ấn tượng nhất — giải thích tại sao.
+2. Tóm tắt khái niệm XAI (Explainable AI) bằng 2–3 câu theo lời của bạn.
+3. Xem lướt qua Course Roadmap (Đề cương môn học) và ghi lại: chương nào tiếp theo bạn cảm thấy hứng thú nhất và tại sao.

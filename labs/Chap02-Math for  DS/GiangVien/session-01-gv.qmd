@@ -1,0 +1,55 @@
+---
+title: "Hướng dẫn Giảng viên"
+subtitle: "Buổi 01 — Unit 1 & 2: Cơ bản về Toán & Môi trường"
+author: "Giảng viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Trọng tâm kiểm tra trên lớp
+
+- **Kiểm tra (15 phút đầu):** Sinh viên làm bài Quiz trắc nghiệm trên giấy/máy. Trọng tâm: các khái niệm đại số cơ bản, hàm số, phương trình đa thức và hiểu đồ thị hàm số mũ/logarit.
+- **Thực hành (30 phút):** Kiểm tra ngẫu nhiên xem sinh viên đã cài đặt Anaconda thành công chưa bằng cách gọi chạy thử Jupyter Notebook.
+
+# Phần 2: Các lỗi sai phổ biến của sinh viên (để gài bẫy)
+
+- **Nhầm lẫn cơ số Logarit:** Sinh viên thường nhầm $\log(x)$ (thường mặc định cơ số 10) với $\ln(x)$ (cơ số e). *Bẫy:* Hỏi đạo hàm của hàm $\log_{10}(x)$ để xem sinh viên có chia cho $\ln(10)$ không.
+- **Không hiểu khoảng cách Euclidean đa chiều:** Sinh viên chỉ biết tính 2D, khi lên 3D hoặc n-chiều sẽ lúng túng.
+- **Sigmoid Range:** Sinh viên hay quên tiệm cận của hàm Sigmoid. *Bẫy:* Đưa một input vô cùng lớn và hỏi đầu ra của Sigmoid có bao giờ chạm mốc 1.0 hay không.
+
+# Phần 3: Hoạt động trên lớp (Classroom Activities)
+
+1. **Khởi động (15 phút):** Quiz trắc nghiệm kiến thức Unit 1, Unit 2 (10 câu).
+2. **Giải phẫu Case Study (45 phút):** Giải quyết câu hỏi Case Study ở file Sinh viên về hàm Sigmoid trong phân loại (Classification). Giảng viên vẽ đồ thị hàm Sigmoid lên bảng và giải thích sự "chèn ép" (squashing) giá trị thực vào đoạn $[0, 1]$.
+3. **Thực hành Python (30 phút):** Viết nhanh code Python (dùng Numpy) để tính khoảng cách Euclidean giữa các điểm dữ liệu.
+
+# Phần 4: Câu hỏi vấn đáp (theo Bloom's Taxonomy)
+
+**1. Mức độ Nhớ/Hiểu (R/U):**
+- Theo em, phương trình đa thức bậc 2 (Second-Degree Equation) biểu diễn hình dạng gì trên đồ thị?
+- Sự khác nhau cơ bản giữa hàm số (Function) và một vòng lặp (Loop) trong lập trình là gì?
+
+**2. Mức độ Vận dụng (Ap):**
+- Nếu tập dữ liệu có $100$ quan sát, $\Sigma_{i=1}^{100} x_i$ biểu thị điều gì trong thống kê?
+- Lên bảng tính nhanh $e^0$ và $\ln(1)$.
+
+**3. Mức độ Phân tích/Đánh giá (An/Ev):**
+- Tại sao trong Machine Learning, người ta thường dùng Logarit tự nhiên (Natural Log - $\ln$) thay vì Logarit cơ số 10? Điều này liên quan gì đến tính toán đạo hàm sau này?
+- Hàm Sigmoid rất tốt cho xác suất. Nhưng theo em, có vấn đề gì xảy ra ở hai đuôi của đồ thị Sigmoid khi input quá lớn hoặc quá nhỏ? (Gợi ý: sự thay đổi/độ dốc).
+
+# Phần 5: Checklist đánh giá sinh viên
+
+- [ ] Trả lời đúng các câu hỏi toán học nền tảng.
+- [ ] Chạy được môi trường Anaconda/Jupyter trên máy cá nhân.
+- [ ] Hiểu được mối liên hệ giữa hàm Sigmoid và bài toán tính xác suất.
+
+# Phần 6: Ghi chú cho Giảng viên
+
+- Đa số sinh viên IT đã học Toán cao cấp ở năm 1, nên đừng sa đà vào chứng minh công thức.
+- Hãy luôn gắn Toán học vào ví dụ Data Science (ví dụ: Khoảng cách Euclidean dùng để tìm khách hàng giống nhau trong thuật toán KNN).

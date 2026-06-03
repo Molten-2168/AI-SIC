@@ -1,0 +1,140 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 02 — Unit 3 & Unit 4: Vector và Ma trận"
+author: "Giảng viên"
+lang: vi
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    transition: fade
+    footer: "Math for Data Science · Buổi 02"
+    smaller: true
+    scrollable: false
+  pdf:
+    documentclass: beamer
+    classoption: aspectratio=169
+    theme: Madrid
+    colortheme: seahorse
+    fontsize: 10pt
+    toc: false
+    slide-level: 2
+  docx:
+    toc: false
+---
+
+## Mục tiêu bài học
+
+Sau buổi học, sinh viên có thể:
+
+1. Thực hiện các phép toán cơ bản trên Vector và Ma trận (cộng, nhân, chuẩn L2).
+2. Hiểu và giải thích được ý nghĩa hình học của Tích vô hướng và Cosine Similarity.
+3. Nắm được vai trò cốt lõi của Trị riêng (Eigenvalues) và Vector riêng (Eigenvectors) trong Data Science.
+
+> **Hình thức kiểm tra buổi này:** Quiz trắc nghiệm & Tính toán nhanh
+
+---
+
+## Bản đồ kiến thức
+
+```text
+Unit 3 & 4: Đại số tuyến tính
+├── Không gian Vector
+│   ├── Norm (Độ dài vector)   ⭐⭐
+│   ├── Tích vô hướng (Inner Product)   ⭐⭐⭐
+│   └── Độ tương đồng Cosine (Cosine Similarity)   ⭐⭐⭐
+└── Ma trận (Matrix)
+    ├── Nhân Ma trận & Chuyển vị   ⭐⭐⭐
+    ├── Ma trận nghịch đảo & Định thức   ⭐⭐
+    └── Trị riêng & Vector riêng (Eigen)   ⭐⭐⭐
+```
+
+⭐⭐⭐ Chắc chắn kiểm tra · ⭐⭐ Có thể xuất hiện · ⭐ Tham khảo
+
+---
+
+## Tích vô hướng & Cosine Similarity
+
+**Định nghĩa:** 
+- **Tích vô hướng (Dot Product):** Nhân từng thành phần tương ứng của 2 vector và cộng lại.
+- **Cosine Similarity:** Đo lường góc giữa 2 vector, không quan tâm tới độ dài (độ lớn) của chúng. Công thức: $\cos(\theta) = \frac{A \cdot B}{||A|| ||B||}$.
+
+**Ý nghĩa Hình học:**
+1. Cosine = 1: Hai vector song song cùng chiều (Giống nhau 100%).
+2. Cosine = 0: Hai vector vuông góc trực giao (Hoàn toàn không liên quan).
+
+**Trong Data Science:** 
+Dùng để so sánh sự tương đồng của văn bản (Text) hoặc Sở thích người dùng (Recommendation). Một văn bản dài 1000 chữ và văn bản 10 chữ vẫn có thể giống nhau 100% về chủ đề nếu Cosine = 1.
+
+---
+
+## Ma trận (Matrix)
+
+**Định nghĩa:** Ma trận là một mảng (bảng) số hình chữ nhật gồm các hàng và các cột. Trong Data Science, tập dữ liệu gốc chính là một Ma trận (Hàng = số lượng mẫu quan sát, Cột = đặc trưng).
+
+**Các phép toán:**
+1. **Chuyển vị ($A^T$):** Biến hàng thành cột và cột thành hàng.
+2. **Nhân ma trận ($AB$):** Lấy hàng của ma trận $A$ nhân vô hướng với cột của ma trận $B$. Điều kiện: Số cột của $A$ phải bằng số hàng của $B$.
+
+**Ví dụ thực tế:** 
+Mạng nơ-ron thực chất là hàng tỷ phép nhân ma trận (Trọng số $\times$ Đầu vào) thực hiện liên tiếp trên GPU.
+
+---
+
+## Trị riêng & Vector riêng (Eigen)
+
+**Định nghĩa:** Khi một ma trận $A$ (như một lực kéo dãn không gian) tác động lên không gian, hầu hết các vector đều bị đổi hướng. 
+Những vector **không bị đổi hướng** (chỉ dài ra hoặc ngắn đi) được gọi là **Vector riêng (Eigenvectors)**. Mức độ dài ra/ngắn đi gọi là **Trị riêng (Eigenvalues)**.
+
+**Đặc điểm:**
+1. Là "Trục xương sống" của dữ liệu.
+2. Vector riêng nào có Trị riêng lớn nhất chứa nhiều "thông tin" nhất của dữ liệu.
+
+**Trong Data Science:** 
+Sử dụng trong thuật toán PCA (Phân tích thành phần chính) để giảm hàng nghìn biến số dư thừa xuống chỉ còn 2-3 biến số quan trọng nhất (như một dạng "nén" dữ liệu).
+
+---
+
+## So sánh: Euclidean Distance vs Cosine Similarity
+
+| Tiêu chí | Khoảng cách Euclidean | Độ tương đồng Cosine |
+|----------|--------------|--------------| 
+| Bản chất | Đo khoảng cách đường chim bay giữa 2 điểm | Đo góc (sự chung hướng) giữa 2 vector |
+| Nhạy cảm với Độ lớn? | Rất nhạy cảm. | Không nhạy cảm (miễn dịch với độ lớn). |
+| Khi nào dùng? | Dự đoán giá nhà (sai số đo bằng tiền). | Hệ thống gợi ý phim/nhạc (đo gu thẩm mỹ). |
+
+> ⚠️ Sai lầm phổ biến: Phép nhân ma trận KHÔNG có tính giao hoán. $A \times B \neq B \times A$. Việc lập trình nhầm thứ tự ma trận sẽ gây lỗi Crash ngay lập tức.
+
+---
+
+## Tóm tắt
+
+| Khái niệm | Ứng dụng trong Data Science | 
+|-----------|-----------------| 
+| Ma trận dữ liệu | Bảng Excel/CSV chứa dữ liệu thô. | 
+| Chuyển vị Ma trận | Kỹ thuật xoay ma trận để khớp kích thước khi nhân. |
+| Cosine Similarity | Tìm các tài liệu/người dùng có sự tương đồng. |
+| Eigenvectors/Eigenvalues | Giảm chiều dữ liệu, loại bỏ nhiễu và nén dữ liệu. |
+
+---
+
+## Câu hỏi ôn tập
+
+**Remember / Understand:**
+
+1. Để nhân ma trận $A$ có kích thước $3 \times 4$ với ma trận $B$, thì ma trận $B$ phải có kích thước là bao nhiêu dòng?
+2. Giải thích ý nghĩa của Cosine Similarity bằng 0.
+
+**Apply / Analyze:**
+
+3. Tính chuẩn L2 (độ dài) của vector $[3, 4]$. 
+
+---
+
+## Bài tập về nhà
+
+**File bài tập:** `SinhVien/Exercises/exercise-session-02.md`
+
+**Hình thức kiểm tra trên lớp buổi tới:** Vấn đáp gọi tên & Quiz trắc nghiệm.
+
+> Ôn lại kiến thức đạo hàm bậc phổ thông vì buổi tới chúng ta sẽ tính đạo hàm rất nhiều.

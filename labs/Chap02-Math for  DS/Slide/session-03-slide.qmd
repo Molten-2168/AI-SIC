@@ -1,0 +1,149 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 03 — Unit 5: Giải tích cho Deep Learning"
+author: "Giảng viên"
+lang: vi
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    transition: fade
+    footer: "Math for Data Science · Buổi 03"
+    smaller: true
+    scrollable: false
+  pdf:
+    documentclass: beamer
+    classoption: aspectratio=169
+    theme: Madrid
+    colortheme: seahorse
+    fontsize: 10pt
+    toc: false
+    slide-level: 2
+  docx:
+    toc: false
+---
+
+## Mục tiêu bài học
+
+Sau buổi học, sinh viên có thể:
+
+1. Tính đạo hàm của các hàm cơ bản (mũ, log) và hiểu bản chất đạo hàm là tốc độ thay đổi.
+2. Vận dụng Quy tắc chuỗi (Chain Rule) và Đạo hàm riêng để tính đạo hàm hàm hợp nhiều biến.
+3. Giải thích được sự Tiêu biến đạo hàm (Vanishing Gradient) trong Deep Learning thông qua đạo hàm hàm Sigmoid.
+
+> **Hình thức kiểm tra buổi này:** Quiz trắc nghiệm & Vấn đáp
+
+---
+
+## Bản đồ kiến thức
+
+```text
+Unit 5: Giải tích & Đạo hàm
+├── Khái niệm cơ bản
+│   ├── Giới hạn (Limits)   ⭐
+│   └── Đạo hàm & Tốc độ thay đổi   ⭐⭐⭐
+├── Quy tắc tính đạo hàm
+│   ├── Đạo hàm hàm Logarit và Mũ   ⭐⭐
+│   ├── Quy tắc chuỗi (Chain Rule)   ⭐⭐⭐
+│   └── Đạo hàm riêng (Partial Derivatives)   ⭐⭐⭐
+└── Ứng dụng trong Deep Learning
+    └── Đạo hàm hàm Sigmoid & Tiêu biến đạo hàm   ⭐⭐⭐
+```
+
+⭐⭐⭐ Chắc chắn kiểm tra · ⭐⭐ Có thể xuất hiện · ⭐ Tham khảo
+
+---
+
+## Bản chất của Đạo hàm
+
+**Định nghĩa:** Đạo hàm của hàm số tại một điểm biểu diễn "độ dốc" (tốc độ thay đổi tức thời) của đồ thị tại điểm đó. Trả lời câu hỏi: Nếu thay đổi input một chút xíu, output sẽ thay đổi bao nhiêu?
+
+**Đặc điểm:**
+1. Đạo hàm $> 0$: Đồ thị đang đi lên.
+2. Đạo hàm $< 0$: Đồ thị đang đi xuống.
+3. Đạo hàm $= 0$: Điểm dừng (có thể là cực đại hoặc cực tiểu - đáy thung lũng).
+
+**Trong Data Science:** 
+Thuật toán Gradient Descent luôn đi "ngược hướng" đạo hàm để tìm đáy của "Thung lũng sai số" (Loss Function) nhằm làm cho sai số nhỏ nhất có thể.
+
+---
+
+## Đạo hàm riêng (Partial Derivatives)
+
+**Định nghĩa:** Khi một hàm số có nhiều biến (VD: Giá nhà phụ thuộc Diện tích $x$ và Số tầng $y$), đạo hàm riêng là đạo hàm theo 1 biến trong khi coi các biến khác là hằng số. Ký hiệu: $\frac{\partial f}{\partial x}$.
+
+**Ví dụ:** 
+$f(x, y) = x^2 y$. Khi đạo hàm theo $x$, coi $y$ là hằng số (như số 5): $\frac{\partial f}{\partial x} = 2xy$.
+
+**Trong Data Science:** 
+Một mạng nơ-ron có hàng triệu trọng số (weights). Máy tính cần tính hàng triệu cái "đạo hàm riêng" cho từng trọng số để biết trọng số nào đang gây ra sai số lớn nhất.
+
+---
+
+## Quy tắc chuỗi (Chain Rule)
+
+**Định nghĩa:** Dùng để tính đạo hàm của các "Hàm số hợp" (Hàm này bọc bên trong hàm kia). Công thức: $[f(g(x))]' = f'(g(x)) \times g'(x)$.
+
+**Đặc điểm:**
+Đạo hàm từ ngoài vào trong, nhân các kết quả lại với nhau.
+
+**Trong Data Science (Cốt lõi):** 
+Mạng nơ-ron Deep Learning là sự xếp chồng liên tiếp của hàng chục hàm số (lớp Layer này truyền output sang lớp Layer kia). Nhờ có **Chain Rule**, người ta tạo ra thuật toán **Backpropagation** (Lan truyền ngược) để tính đạo hàm ngược từ đầu ra quay về đầu vào.
+
+---
+
+## Đạo hàm hàm Sigmoid và Tiêu biến đạo hàm
+
+**Toán học Sigmoid:** 
+Đạo hàm của hàm Sigmoid $S(x)$ được chứng minh rất đẹp là: $S'(x) = S(x)(1 - S(x))$. 
+Giá trị lớn nhất của đạo hàm này chỉ đạt **0.25**.
+
+**Sự cố Vanishing Gradient (Tiêu biến đạo hàm):**
+- Mạng nơ-ron sâu tính toán bằng cách nhân các đạo hàm lại (Chain Rule).
+- Nếu nhân liên tiếp hàng loạt con số $< 0.25$ với nhau (VD: $0.25 \times 0.25 \times 0.25...$), kết quả tiến cực nhanh về 0.
+- Hậu quả: Các lớp nơ-ron đầu tiên nhận được tín hiệu cập nhật bằng 0, mạng ngừng học. (Đây là lý do hàm ReLU được sinh ra để thay thế).
+
+---
+
+## So sánh: Giải tích Tính tay vs Auto-grad
+
+| Tiêu chí | Tính Đạo hàm bằng tay (Analytical) | Tự động tính đạo hàm (Auto-grad PyTorch) |
+|----------|--------------|--------------| 
+| Cách làm | Dùng quy tắc chuỗi, viết ra công thức $2x, \cos(x)$ | Xây dựng đồ thị tính toán (Computational Graph) |
+| Tốc độ thực hiện | Rất lâu đối với mạng nơ-ron lớn | Tức thời trên GPU |
+| Khả năng mở rộng | Không thể làm bằng tay với hàng tỷ tham số | Xử lý hoàn hảo hàng tỷ tham số |
+
+> ⚠️ Kết luận: Bạn không cần phải giải toán đạo hàm phức tạp bằng tay khi làm AI, nhưng bạn PHẢI hiểu trực giác của đạo hàm để biết tại sao mô hình của mình không hội tụ.
+
+---
+
+## Tóm tắt
+
+| Khái niệm | Ứng dụng trong Data Science | 
+|-----------|-----------------| 
+| Đạo hàm (Gradient) | Kim chỉ nam (La bàn) chỉ hướng để giảm sai số. | 
+| Đạo hàm riêng | Tìm trách nhiệm của từng biến số trong tổng sai số. |
+| Chain Rule | Nền tảng của thuật toán Lan truyền ngược (Backprop). |
+| Vanishing Gradient | Vấn đề nan giải của mạng nơ-ron sâu khi dùng Sigmoid. |
+
+---
+
+## Câu hỏi ôn tập
+
+**Remember / Understand:**
+
+1. Nếu đạo hàm tại một điểm bằng 0, điểm đó đại diện cho điều gì trên đồ thị?
+2. Quy tắc chuỗi (Chain Rule) là nền tảng của thuật toán nào trong Deep Learning?
+
+**Apply / Analyze:**
+
+3. Tính đạo hàm của hàm số $f(x) = e^{3x}$ bằng quy tắc chuỗi.
+
+---
+
+## Bài tập về nhà
+
+*(Chúc mừng bạn đã hoàn thành nội dung về Toán học)*
+
+**Hình thức kiểm tra trên lớp buổi tới:** 
+Hãy sẵn sàng cho bài kiểm tra cuối chương hoặc chuẩn bị bước sang Chương 3.

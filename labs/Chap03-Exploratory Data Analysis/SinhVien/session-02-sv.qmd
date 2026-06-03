@@ -1,0 +1,97 @@
+---
+title: "Buổi 02 — Khám phá dữ liệu với Pandas (Sinh viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO2]
+kiem_tra_tren_lop: "Code review nhóm (Chạy file CSV)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Nắm vững thư viện Pandas để đọc, thao tác, gộp bảng và phân tích thống kê cơ bản trên các tập dữ liệu thực tế.
+- **Ước lượng thời gian tự học ở nhà:** ~4.0 giờ (Buổi Code-heavy).
+- **Hình thức kiểm tra trên lớp:** Code review nhóm. Giảng viên sẽ yêu cầu bạn giải thích từng dòng code do AI sinh ra.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Khái niệm Thống kê mô tả (Mean, Median, Standard Deviation).
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với Đề cương gốc **(Chương 3 Unit 2)**:
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Pandas Series và DataFrames | 2.2 |
+| ⭐⭐⭐ | Thống kê mô tả (Descriptive Statistics) | 2.5 |
+| ⭐⭐ | Merging và Binding (Gộp bảng dữ liệu) | 2.3 |
+| ⭐⭐ | Sắp xếp (Sorting) và Multi-Index | 2.4 |
+| ⭐ | Pipelines: Cấu trúc dữ liệu theo type | 2.1 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước. **Lưu ý:** Bạn có thể dùng AI để sinh code, nhưng phải hiểu output.
+
+1. **Bước 1: Pandas Series và DataFrame (Mục 2.2)**
+
+   - Xem video: [Pandas DataFrames in 5 Minutes](https://www.youtube.com/watch?v=zmdjNSmRXF4)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Viết code Python dùng Pandas để tạo một DataFrame gồm 3 cột: 'Tên', 'Tuổi', 'Lương'. Sau đó thêm 1 cột mới tính Lương sau thuế (thuế 10%). Giải thích từng dòng code."*
+   - Tự làm: Chạy code trên Jupyter Notebook. Đọc kỹ dòng giải thích của AI.
+
+2. **Bước 2: Thống kê mô tả dữ liệu (Mục 2.5)**
+
+   - Dùng AI với prompt: *"Lệnh `df.describe()` trong Pandas dùng để làm gì? Giải thích ngắn gọn ý nghĩa các thông số thống kê mà nó trả về: mean, std, 25%, 50%, 75% bằng ví dụ thực tế."*
+   - Tự làm: Tạo một cột dữ liệu giả có số chênh lệch cực lớn (ví dụ lương sếp 100 lần lương nhân viên) và xem `mean` (trung bình) bị bóp méo thế nào so với `50%` (trung vị - median).
+
+3. **Bước 3: Gộp bảng dữ liệu - Merging (Mục 2.3)**
+
+   - Xem video: [Pandas Merge, Join, and Concatenate](https://www.youtube.com/watch?v=h4hOPGo4UVU)
+   - Dùng AI với prompt: *"Sự khác biệt giữa `pd.merge()` và `pd.concat()` trong Pandas là gì? Viết một đoạn code ví dụ minh họa việc nối 2 bảng theo 'Mã nhân viên'."*
+   - Tự làm: Chạy thử đoạn code đó.
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi. Nếu không trả lời được, quay lại Bước tương ứng.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp video học tập:
+
+- [Pandas DataFrames in 5 Minutes](https://www.youtube.com/watch?v=zmdjNSmRXF4)
+- [Pandas Merge, Join, and Concatenate](https://www.youtube.com/watch?v=h4hOPGo4UVU)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+Thực hiện trong quá trình tự học:
+
+- Tạo DataFrame và thêm cột "Lương sau thuế" bằng code AI sinh ra.
+- Thử nghiệm sự chênh lệch giữa Mean (Trung bình) và Median (Trung vị) khi có dữ liệu ngoại lai.
+- Nối thành công 2 bảng dữ liệu bằng hàm `pd.merge()`.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Sự khác biệt cốt lõi giữa Pandas Series và Pandas DataFrame là gì?
+2. Khi dùng lệnh `df.describe()`, thông số `50%` đại diện cho khái niệm thống kê nào? Tại sao trong dữ liệu thu nhập, người ta thường quan tâm đến con số này hơn là `mean`?
+3. Khi dùng hàm `pd.merge(df1, df2, how='inner')`, những hàng dữ liệu nào sẽ bị loại bỏ khỏi kết quả cuối cùng?
+4. Nếu bạn muốn nối 2 bảng dữ liệu theo chiều dọc (thêm dòng mới vào dưới cùng bảng cũ), bạn dùng `merge` hay `concat`?
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Chụp màn hình (screenshot) kết quả lệnh `df.describe()` mà bạn vừa chạy trên Jupyter Notebook.
+2. Dùng 2 câu để giải thích bằng lời của bạn: Thuộc tính (tham số) `how='left'` trong hàm `merge` có nghĩa là gì?
+3. 1 câu hỏi hoặc thắc mắc mà bạn muốn giảng viên giải đáp trên lớp.

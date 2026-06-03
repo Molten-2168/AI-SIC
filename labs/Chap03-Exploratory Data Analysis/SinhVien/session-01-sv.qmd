@@ -1,0 +1,103 @@
+---
+title: "Buổi 01 — NumPy & Nền tảng Đại số tuyến tính (Sinh viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO1]
+kiem_tra_tren_lop: "Vấn đáp cá nhân (Giải thích dòng code)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Hiểu bản chất Toán học của Vector và Ma trận. Ứng dụng mảng NumPy để xử lý và tính toán số liệu tối ưu so với các cấu trúc dữ liệu truyền thống của Python.
+- **Ước lượng thời gian tự học ở nhà:** ~4.5 giờ (Buổi học tích hợp Toán và Code).
+- **Hình thức kiểm tra trên lớp:** Vấn đáp cá nhân (Giải thích dòng code). Bạn sẽ **không** được nghe giảng lại lý thuyết.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Vector, Inner Product, Ma trận, Ma trận chuyển vị (tích hợp trực tiếp vào Bước 1 & Bước 2).
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với Đề cương gốc (Chương 3 Unit 1 và Chương 2 Unit 3, 4):
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Vector, Vector Norm, Inner Product (Toán nền) | Chap 2 - 3.1, 3.2, 3.3 |
+| ⭐⭐⭐ | Ma trận, Nhân ma trận, Ma trận chuyển vị (Toán nền) | Chap 2 - 4.1, 4.2 |
+| ⭐⭐⭐ | NumPy Arrays và thao tác cơ bản (Code) | Chap 3 - 1.1, 1.2 |
+| ⭐⭐⭐ | NumPy Array Operations (Tích vô hướng, nhân ma trận) | Chap 3 - 1.3 |
+| ⭐⭐ | Indexing & Slicing trong NumPy | Chap 3 - 1.4 |
+| ⭐⭐ | Array Transposition & Axis Swap | Chap 3 - 1.5 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước dưới đây. Không bỏ qua bước nào.
+
+1. **Bước 1: Ôn lại Toán nền (Vector) & Code NumPy Basics**
+
+   - Xem video: [Linear Algebra - Vectors (3Blue1Brown)](https://www.youtube.com/watch?v=fNk_zzaMoSs) và [NumPy in 5 minutes](https://www.youtube.com/watch?v=xECXZ3tyONo)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Giải thích khái niệm Vector và Tích vô hướng (Inner Product/Dot Product) bằng ví dụ đơn giản. Sau đó viết code Python dùng thư viện NumPy để tạo 2 vector và tính tích vô hướng của chúng."*
+   - Tự làm: Mở Jupyter Notebook, chạy đoạn code AI vừa cung cấp và xem kết quả.
+   - *(Nguồn Toán: Math for DS — Unit 3.1, 3.3)*
+
+2. **Bước 2: Ôn lại Toán nền (Ma trận) & Code NumPy Operations**
+
+   - Xem video: [Matrix Multiplication (3Blue1Brown)](https://www.youtube.com/watch?v=XkY2DOUCWMU)
+   - Dùng AI với prompt: *"Giải thích quy tắc Nhân hai ma trận (Matrix Multiplication) và Ma trận chuyển vị (Transposition). Cho ví dụ một ma trận 2x3 nhân với ma trận 3x2. Sau đó viết code NumPy (dùng `np.dot` và `.T`) để tính toán ví dụ này."*
+   - Tự làm: Thử thay đổi kích thước ma trận trong code sao cho quy tắc nhân bị sai (ví dụ 2x3 nhân với 2x3) xem NumPy báo lỗi gì.
+   - *(Nguồn Toán: Math for DS — Unit 4.1, 4.2)*
+
+3. **Bước 3: Indexing & Slicing (Cắt lát dữ liệu)**
+
+   - Xem video: [NumPy Indexing and Slicing](https://www.youtube.com/watch?v=QZ1x2Ehe4O0)
+   - Dùng AI với prompt: *"Đóng vai giảng viên lập trình, hãy giải thích cách Indexing (truy xuất) và Slicing (cắt lát) mảng 2 chiều trong NumPy. Cho một ví dụ code trích xuất cột thứ 2 của một ma trận 3x3."*
+   - Tự làm: Chạy đoạn code đó trên Jupyter Notebook.
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi. Nếu không trả lời được, hãy quay lại Bước tương ứng.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp video học tập:
+
+- [Linear Algebra - Vectors (3Blue1Brown)](https://www.youtube.com/watch?v=fNk_zzaMoSs)
+- [Matrix Multiplication (3Blue1Brown)](https://www.youtube.com/watch?v=XkY2DOUCWMU)
+- [NumPy in 5 minutes](https://www.youtube.com/watch?v=xECXZ3tyONo)
+- [NumPy Indexing and Slicing](https://www.youtube.com/watch?v=QZ1x2Ehe4O0)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+Thực hiện trong quá trình tự học:
+
+- Chạy code tính tích vô hướng (Dot Product) của 2 vector.
+- Gây ra lỗi `ValueError: shapes not aligned` bằng cách nhân sai kích thước ma trận trong NumPy và đọc thông báo lỗi.
+- Trích xuất thành công một cột cụ thể từ ma trận 2 chiều bằng Slicing.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Về mặt Toán học, quy tắc kích thước khi nhân ma trận $A$ với ma trận $B$ là gì? Hàm `np.dot(A, B)` trong NumPy sẽ làm gì nếu vi phạm quy tắc này?
+2. Ma trận chuyển vị (Transpose) làm thay đổi kích thước ma trận như thế nào? (Ví dụ ma trận $3 \times 5$ khi chuyển vị sẽ thành gì?) Cú pháp trong NumPy là gì?
+3. Nếu bạn có một mảng NumPy `arr` 2 chiều, cú pháp `arr[:, 1]` sẽ trả về dữ liệu gì?
+4. Tại sao người ta dùng NumPy Arrays thay vì dùng List tiêu chuẩn của Python để lưu trữ và tính toán hàng triệu con số?
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Giải thích bằng lời của bạn: Tích vô hướng (Dot Product) của 2 vector dùng để làm gì trong thực tế?
+2. Chụp màn hình (screenshot) đoạn code lỗi khi bạn cố tình nhân sai kích thước 2 ma trận bằng NumPy.
+3. 1 câu hỏi hoặc thắc mắc mà bạn muốn giảng viên giải đáp trên lớp.

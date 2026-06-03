@@ -1,0 +1,85 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 01 — Unit 1 & Unit 2: Cơ bản về Toán & Môi trường"
+author: "Sinh viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Thiết lập được môi trường Anaconda và vận dụng các khái niệm đại số, hàm số, dãy số vào bài toán khoa học dữ liệu (CLO1).
+- **Ước lượng thời gian tự học ở nhà:** ~4 giờ.
+- **Hình thức kiểm tra trên lớp:** Quiz trắc nghiệm nhanh. Bạn sẽ không được nghe giảng lại lý thuyết.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc:
+
+- **Unit 1. Introduction**
+  - 1.1. Installing Anaconda for Python
+  - 1.2. Intro to Mathematics
+  - 1.3. Mathematical Symbols
+- **Unit 2. Basic Math for Data Science**
+  - 2.1. Algebra
+  - 2.2. Sequence
+  - 2.3. Absolute Value and Euclidean Distance
+  - 2.4. Sets
+  - 2.5. Concept of Functions
+  - 2.6. Exponential and Logarithmic Functions
+  - 2.7. Natural Logarithms
+  - 2.8. Sigmoid Functions
+  - 2.9. Trigonometric Functions
+
+# Phần 3: Video / Tài liệu khuyên xem
+
+- **Tài liệu tham khảo về Hàm số:** [Wikipedia - Hàm số](https://vi.wikipedia.org/wiki/H%C3%A0m_s%E1%BB%91)
+- Bạn có thể tìm hiểu thêm về cách cài đặt Anaconda tại tài liệu chính thức của Python/Anaconda.
+
+# Phần 4: Prompt AI khuyên dùng
+
+Dưới đây là 2 prompt giúp bạn khai thác AI (Gemini/ChatGPT) để học sâu hơn:
+
+### Prompt 1: Nắm bắt hàm số (Concept)
+```text
+Tôi đang học về Machine Learning. Hãy giải thích cho tôi hàm Sigmoid là gì và tại sao nó lại quan trọng trong việc chuyển đổi một giá trị số thực thành xác suất (từ 0 đến 1). Lấy một ví dụ bằng số học đơn giản.
+```
+
+### Prompt 2: Khoảng cách Euclidean (Math-intuition)
+```text
+Hãy giúp tôi hình dung Khoảng cách Euclidean (Euclidean Distance) trong không gian 3 chiều. Nó khác gì so với khoảng cách Manhattan? Tại sao trong KNN (K-Nearest Neighbors), người ta hay dùng Euclidean?
+```
+
+# Phần 5: Checklist kiểm tra mức độ hiểu
+
+Dùng checklist này để tự đánh giá:
+
+**Mức độ Nhớ/Hiểu (R/U):**
+- [ ] Tôi đã cài đặt thành công Anaconda và mở được Jupyter Notebook.
+- [ ] Tôi có thể đọc các ký hiệu toán học cơ bản ($\Sigma$, $\int$, v.v.).
+
+**Mức độ Vận dụng (Ap):**
+- [ ] Tôi có thể tính được khoảng cách Euclidean giữa 2 điểm $A(1, 2)$ và $B(4, 6)$.
+- [ ] Tôi tính được giá trị của hàm mũ và logarit cơ bản.
+
+**Mức độ Phân tích/Đánh giá (An/Ev):**
+- [ ] Tôi hiểu được tại sao cơ số e (Euler's Constant) lại xuất hiện tự nhiên trong các bài toán tăng trưởng liên tục.
+- [ ] Tôi giải thích được đồ thị của hàm Sigmoid có hình chữ S và ý nghĩa của các tiệm cận ngang.
+
+# Phần 6: Câu hỏi thảo luận mở (Case Study)
+
+> Giả sử bạn đang xây dựng một mô hình dự đoán khả năng một khách hàng sẽ mua hàng (Yes/No). Đầu ra của mô hình toán học của bạn là một con số có thể trải dài từ $-\infty$ đến $+\infty$ (ví dụ: $y = 2.5$). 
+> Làm thế nào bạn dùng hàm Sigmoid để biến đổi con số này thành một xác suất (probability)? Nếu đầu ra là $0$, xác suất mua hàng là bao nhiêu?
+
+Hãy suy nghĩ và chuẩn bị câu trả lời để thảo luận trên lớp.
+
+# Phần 7: Hướng dẫn ôn tập
+
+- **Bài tập:** Hoàn thành file `SinhVien/Exercises/exercise-session-01.md`.
+- **Hình thức kiểm tra:** Làm bài Quiz trắc nghiệm trên lớp trong 15 phút đầu giờ.

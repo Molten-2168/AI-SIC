@@ -1,0 +1,60 @@
+---
+title: "Buổi 01 — NumPy & Nền tảng Đại số tuyến tính (Giảng viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Giảng viên"
+date: today
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: false
+    number-sections: true
+    colorlinks: true
+---
+
+# Mục 1: Thông tin chung
+
+- **Chủ đề:** Mảng NumPy, Indexing, Slicing và Toán học nền tảng (Vector, Matrix).
+- **CLOs đạt được:** CLO1 — Sử dụng NumPy array để xử lý tính toán số liệu hiệu quả.
+- **Hình thức kiểm tra trên lớp:** Vấn đáp cá nhân (Giải thích dòng code).
+- **Kiến thức Toán/Phụ trợ lồng ghép:** Vector, Tích vô hướng (Inner Product), Nhân ma trận, Ma trận chuyển vị.
+
+# Mục 2: Trọng tâm định hướng
+
+- Đây là buổi "Math-integrated". Mục tiêu không phải là bắt SV gõ code NumPy thuộc lòng (AI có thể làm việc đó), mà là hiểu **Logic Toán học** đằng sau những hàm code đó.
+- Nếu SV không hiểu quy tắc nhân ma trận, họ sẽ không thể debug được lỗi `ValueError: shapes not aligned` rất phổ biến khi làm Deep Learning sau này.
+
+# Mục 3: Kịch bản kiểm tra trên lớp
+
+1. **Khởi động (20 phút):** Bài tập nháp trên giấy. GV viết lên bảng 2 ma trận (ví dụ $2 \times 3$ và $3 \times 2$), yêu cầu cả lớp tính tay kích thước của ma trận kết quả sau khi nhân.
+
+2. **Vấn đáp code (80 phút):** GV chuẩn bị sẵn một Jupyter Notebook có các đoạn code NumPy bị lỗi cố ý (ví dụ: lỗi kích thước, lỗi Slicing). Gọi SV lên máy chiếu:
+   - "Hãy đọc thông báo lỗi này và giải thích bằng Toán học tại sao code chạy sai."
+   - "Sửa lại code sao cho chạy đúng."
+
+3. **Thảo luận (35 phút):** Đặt câu hỏi về lý do tại sao NumPy lại nhanh hơn List của Python (Vectorization).
+
+# Mục 4: Danh sách câu hỏi vấn đáp sâu
+
+Các câu hỏi này kết hợp chặt chẽ giữa Toán và Code:
+
+1. Em hãy giải thích quy tắc kích thước khi nhân 2 ma trận. Nếu ma trận $A$ là $10 \times 5$ và ma trận $B$ là $5 \times 3$, `np.dot(A, B)` sẽ ra ma trận kích thước bao nhiêu?
+2. Nếu em có vector sở thích của khách hàng và vector thuộc tính sản phẩm, `np.dot()` giữa hai vector này có ý nghĩa thực tế là gì? (Gợi ý: sự tương đồng / mức độ phù hợp).
+3. Cho lệnh `arr[:, -1]`. Lệnh Slicing này lấy ra phần nào của ma trận? Em thử nêu 1 tình huống thực tế cần lấy phần này (Ví dụ: tách cột nhãn (Label) ở cuối bảng dữ liệu).
+4. Ma trận chuyển vị (Transpose / `arr.T`) thường được dùng để làm gì trước khi thực hiện nhân ma trận?
+
+# Mục 5: Các sai lầm phổ biến và cách chữa
+
+- **Sai lầm 1:** SV thử nhân ma trận bằng dấu `*` thay vì `np.dot()` hoặc `@`.
+
+  - *Cách chữa:* Nhấn mạnh dấu `*` trong NumPy là nhân từng phần tử (Element-wise multiplication), đòi hỏi 2 ma trận cùng kích thước. Còn `np.dot()` là nhân ma trận thực thụ (Matrix multiplication) theo quy tắc dòng nhân cột.
+
+- **Sai lầm 2:** Lúng túng khi đọc mảng nhiều chiều (Axis 0 vs Axis 1).
+
+  - *Cách chữa:* Quy ước rõ: `Axis 0` là chạy dọc theo dòng (xuống dưới), `Axis 1` là chạy ngang theo cột.
+
+# Mục 6: Tổng kết và giao việc buổi tới
+
+- Nhấn mạnh: AI viết code NumPy rất giỏi, nhưng AI không thể sửa lỗi hình học (shape error) nếu SV không hiểu Toán.
+- Giao việc: Buổi 2 sẽ chuyển sang Pandas (bảng dữ liệu thật). Yêu cầu SV cài sẵn thư viện Pandas và tải dataset theo hướng dẫn trong file SV.

@@ -1,0 +1,100 @@
+---
+title: "Buổi 02 — Quy trình ML & Ứng dụng thực tế (Sinh viên)"
+subtitle: "Artificial Intelligence"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO2, CLO3]
+kiem_tra_tren_lop: "Quiz trắc nghiệm cuối buổi (10–15 phút)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Nắm vững quy trình 6 bước phân tích dữ liệu bằng ML; nhận diện và giải thích các hạn chế chính (Overfitting, Underfitting, Poor Quality Data); hiểu lý do dùng ML thay lập trình truyền thống; biết cách AI ứng dụng vào xử lý ảnh và giọng nói.
+- **Ước lượng thời gian tự học ở nhà:** ~4 giờ (buổi nặng nhất chương — có nhiều khái niệm kỹ thuật).
+- **Hình thức kiểm tra trên lớp:** Quiz trắc nghiệm cuối buổi (10–15 phút). Bạn sẽ **không** được nghe giảng lại lý thuyết.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Không có — buổi này thuần khái niệm và quy trình.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc **(Unit 1 Mục 1.6 – 1.8 và Unit 2 Mục 2.1 – 2.4)**:
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Quy trình 6 bước ML: Định nghĩa bài toán → Thu thập → Tiền xử lý → Huấn luyện → Đánh giá → Cải thiện | 1.6 |
+| ⭐⭐⭐ | Lý do dùng ML: Khi nào ML tốt hơn lập trình truyền thống? | 1.7 |
+| ⭐⭐⭐ | Hạn chế ML: Thiếu dữ liệu, Poor Quality, Irrelevant Features, Overfitting, Underfitting | 1.8 |
+| ⭐⭐ | Ứng dụng AI: Image Recognition, Computer Vision, Machine Vision | 2.1 – 2.3 |
+| ⭐⭐ | Ứng dụng AI: Speech Intelligence, NLP | 2.4 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước dưới đây. Không bỏ qua bước nào.
+
+1. **Bước 1: Quy trình Machine Learning 6 bước (Mục 1.6)**
+
+   - Xem video: [The 7 Steps of Machine Learning — Google Cloud](https://www.youtube.com/watch?v=nKW8Ndu7Mjw) *(Lưu ý: Video chia 7 bước, hãy đối chiếu với 6 bước trong đề cương và tự ghi chú sự khác biệt)*
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Hãy đóng vai một nhà phân tích dữ liệu, thiết kế quy trình 6 bước xây dựng mô hình dự đoán sinh viên có nguy cơ bỏ học. Giải thích ngắn gọn mục đích của từng bước và loại dữ liệu cần thu thập."*
+   - Thực hành: Chọn 1 bước bạn thấy khó hiểu nhất và yêu cầu AI giải thích lại bằng ví dụ nấu một món ăn.
+
+2. **Bước 2: Hạn chế của ML — Overfitting & Underfitting (Mục 1.8)**
+
+   - Xem video: [Overfitting vs Underfitting — StatQuest](https://www.youtube.com/watch?v=EuBBz3bI-aA)
+   - Dùng AI với prompt: *"Giải thích hiện tượng Overfitting và Underfitting bằng 1 ví dụ trong đời sống (không dùng thuật ngữ toán học). Tại sao thiếu dữ liệu hoặc dữ liệu kém chất lượng lại làm mô hình học kém?"*
+   - Thực hành: Tự nghĩ ra 1 tình huống "học vẹt" trong cuộc sống và hỏi AI xem tình huống đó giống Overfitting hay Underfitting — nghe AI giải thích sự khác biệt.
+
+3. **Bước 3: Lý do dùng ML và Ứng dụng thực tế (Mục 1.7 + Unit 2)**
+
+   - Xem video: [What is Computer Vision? — IBM Technology](https://www.youtube.com/watch?v=-4E2-0sxVUM) và [What is NLP? — IBM Technology](https://www.youtube.com/watch?v=fOvTtapxa9c)
+   - Dùng AI với prompt: *"Tại sao bài toán lọc thư rác (spam filter) phù hợp dùng ML hơn là viết các quy tắc if-else? Hãy chỉ ra cụ thể ít nhất 3 lý do. Sau đó phân biệt Computer Vision và NLP, lấy 1 ví dụ kết hợp cả 2."*
+   - Thực hành: Hỏi AI: *"Hãy cho tôi 1 ví dụ về ứng dụng AI trong ngân hàng Việt Nam liên quan đến Computer Vision"* — ghi lại câu trả lời vào ghi chú.
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi. Nếu không trả lời được, hãy quay lại Bước tương ứng.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp tất cả video học tập cho buổi này:
+
+- [The 7 Steps of Machine Learning — Google Cloud](https://www.youtube.com/watch?v=nKW8Ndu7Mjw)
+- [Overfitting vs Underfitting — StatQuest](https://www.youtube.com/watch?v=EuBBz3bI-aA)
+- [What is Computer Vision? — IBM Technology](https://www.youtube.com/watch?v=-4E2-0sxVUM)
+- [What is NLP? — IBM Technology](https://www.youtube.com/watch?v=fOvTtapxa9c)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+Thực hiện trong quá trình tự học:
+
+- Yêu cầu AI giải thích lại bước khó hiểu nhất trong quy trình 6 bước bằng ví dụ nấu ăn.
+- Nhờ AI đánh giá ví dụ "học vẹt" của bạn xem giống Overfitting hay Underfitting — và tại sao.
+- Hỏi AI cho 1 ví dụ ứng dụng Computer Vision trong ngân hàng Việt Nam — ghi lại câu trả lời.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Trong 6 bước phân tích dữ liệu, bước "Tiền xử lý dữ liệu" (Data Pre-processing) làm nhiệm vụ gì? Tại sao phải thực hiện bước đó?
+2. Nếu bạn dạy mô hình nhận diện chó/mèo nhưng chỉ cho nó xem toàn ảnh chó màu trắng — đây là lỗi do dữ liệu hay do thuật toán? Đây là loại hạn chế nào trong Mục 1.8?
+3. Tại sao phân loại email rác (spam filter) phù hợp dùng Machine Learning hơn là viết quy tắc if-else? Nêu ít nhất 2 lý do.
+4. Một mô hình ML dự đoán giá nhà có accuracy 99% trên tập huấn luyện nhưng chỉ 60% trên tập kiểm tra — đây là hiện tượng gì? Nguyên nhân thường gặp là gì?
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra file Word/Markdown và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. Giải thích lại khái niệm "Overfitting" và "Underfitting" theo ý hiểu của bạn — lấy 1 ví dụ không liên quan đến công nghệ.
+2. Viết ngắn gọn quy trình 6 bước xây dựng hệ thống AI dự đoán thời tiết (1–2 câu mỗi bước).
+3. 1 câu hỏi hoặc thắc mắc bạn muốn giảng viên giải đáp trên lớp.

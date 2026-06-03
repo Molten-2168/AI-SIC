@@ -1,0 +1,60 @@
+---
+title: "Buổi 04 — Trực quan hóa dữ liệu (Giảng viên)"
+subtitle: "Exploratory Data Analysis"
+author: "Giảng viên"
+date: today
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: false
+    number-sections: true
+    colorlinks: true
+---
+
+# Mục 1: Thông tin chung
+
+- **Chủ đề:** Trực quan hoá dữ liệu với Matplotlib và Seaborn. Lựa chọn biểu đồ (Data Storytelling).
+- **CLOs đạt được:** CLO3 — Trực quan hóa dữ liệu bằng Matplotlib và Seaborn phù hợp với từng loại dữ liệu.
+- **Hình thức kiểm tra trên lớp:** Demo sản phẩm (Vẽ và thuyết trình biểu đồ).
+- **Kiến thức Toán/Phụ trợ lồng ghép:** Hệ toạ độ, Đồ thị hàm số (liên kết với Scatter Plot và Line Chart).
+
+# Mục 2: Trọng tâm định hướng
+
+- Buổi này là buổi "thư giãn" và "đẹp mắt" nhất của chương. Khuyến khích SV dùng AI sinh code bằng thư viện **Seaborn** để có kết quả bóng bẩy, chuyên nghiệp.
+- Nhấn mạnh nguyên tắc: Code vẽ biểu đồ rất dễ (AI làm 100%), cái khó là **"Chọn đúng biểu đồ cho đúng câu chuyện"** và **"Giải thích được Insight (Sự thật ngầm hiểu) từ biểu đồ đó"**.
+
+# Mục 3: Kịch bản kiểm tra trên lớp
+
+1. **Minigame Lựa chọn biểu đồ (15 phút):** GV chiếu nhanh 5 tình huống kinh doanh lên màn hình (Ví dụ: So sánh doanh thu; Xem thị phần; Xem xu hướng giá...). Nhóm nào giơ tay và gọi tên đúng loại biểu đồ (Bar, Pie, Line...) nhanh nhất sẽ có điểm.
+
+2. **Thuyết trình Demo Sản phẩm (80 phút):** Cung cấp cho các nhóm một tập dữ liệu siêu thị (VD: `supermarket_sales.csv`). 
+   - Yêu cầu mỗi nhóm (được quyền dùng AI) vẽ 1 biểu đồ duy nhất thể hiện một phát hiện thú vị nhất (Insight) mà nhóm tìm được.
+   - Nhóm mang laptop cắm vào máy chiếu, show biểu đồ và thuyết trình trong 3 phút (Giải thích trục X là gì, trục Y là gì, Insight là gì). GV đánh giá tư duy phân tích, không đánh giá độ dài đoạn code.
+
+3. **Tổng kết Chương 3 (40 phút):** GV đúc kết lại toàn bộ quy trình EDA: Dùng NumPy để tính toán $\rightarrow$ Dùng Pandas để khám phá, làm sạch $\rightarrow$ Dùng Seaborn để vẽ hình báo cáo sếp.
+
+# Mục 4: Danh sách câu hỏi vấn đáp sâu
+
+Hỏi lúc SV trình bày biểu đồ:
+
+1. Tại sao em lại chọn biểu đồ Scatter Plot để thể hiện mối quan hệ giữa Chi phí quảng cáo và Doanh thu, mà không dùng Line Chart?
+2. Khái niệm Toán học: Trục X (Hoành) và Trục Y (Tung) trên biểu đồ của em đang biểu diễn các đại lượng gì? Chúng có liên quan gì đến khái niệm biến độc lập ($x$) và biến phụ thuộc ($y$) trong hàm số $y=f(x)$ không?
+3. Nếu sếp em bị mù màu (Color-blind), em sẽ dùng thư viện Seaborn để tinh chỉnh lại màu sắc (palette) của biểu đồ này như thế nào?
+4. Có điểm dữ liệu nào trên biểu đồ của em nằm tách biệt hoàn toàn so với đám đông (Outlier) không? Em giải thích sự xuất hiện của điểm đó thế nào về mặt nghiệp vụ?
+
+# Mục 5: Các sai lầm phổ biến và cách chữa
+
+- **Sai lầm 1:** Dùng Pie Chart (Biểu đồ tròn) cho dữ liệu có quá nhiều thành phần (ví dụ 20 hạng mục nhỏ liti).
+
+  - *Cách chữa:* Giải thích mắt người rất kém trong việc phân biệt các góc nhỏ cạnh nhau. Nếu $>5$ thành phần, luôn luôn dùng Bar Chart (Biểu đồ cột ngang) thay vì Pie Chart.
+
+- **Sai lầm 2:** Vẽ biểu đồ nhưng quên Label (nhãn trục X, Y) và Title (Tiêu đề).
+
+  - *Cách chữa:* Chấm điểm rất nặng tay nếu biểu đồ thiếu "Title", "X-label", "Y-label". Một biểu đồ trơ trọi không có chữ là một biểu đồ vô dụng.
+
+# Mục 6: Tổng kết và giao việc chương tiếp theo
+
+- Đúc kết Chương 3: EDA là bước nền tảng tuyệt đối của Data Science.
+- Định hướng Chương 4: Sau khi hiểu dữ liệu bằng EDA, chúng ta sẽ bước vào việc dạy máy tính tự động tìm ra các quy luật này (Machine Learning Models).

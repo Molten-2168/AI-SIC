@@ -1,0 +1,98 @@
+---
+title: "Buổi 01 — Nền tảng AI & ML (Sinh viên)"
+subtitle: "Artificial Intelligence"
+author: "Sinh viên"
+date: today
+lang: vi
+clos: [CLO1]
+kiem_tra_tren_lop: "Vấn đáp cá nhân nhanh (3–5 phút/SV)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Trình bày và phân biệt được các khái niệm nền tảng của AI, Machine Learning (ML), các loại hình học máy (giám sát, không giám sát, tăng cường) và mối quan hệ với Statistics, Data Mining.
+- **Ước lượng thời gian tự học ở nhà:** ~3 giờ.
+- **Hình thức kiểm tra trên lớp:** Vấn đáp cá nhân nhanh (3–5 phút/SV). Bạn sẽ **không** được nghe giảng lại lý thuyết trên lớp.
+- **Kiến thức Toán/Phụ trợ cần thiết:** Không có — buổi này thuần khái niệm.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc **(Unit 1, Mục 1.1 – 1.5)**:
+
+| Mức độ ưu tiên | Khái niệm | Mục trong đề cương |
+|---|---|---|
+| ⭐⭐⭐ | Định nghĩa AI, phân loại (Narrow / General / Super AI) | 1.1 – 1.2 |
+| ⭐⭐⭐ | Định nghĩa Machine Learning, mối quan hệ AI → ML → DL | 1.3 |
+| ⭐⭐ | Mối quan hệ giữa ML với Statistics và Data Mining | 1.4 |
+| ⭐⭐⭐ | Phân loại học máy: Supervised, Unsupervised, Reinforcement Learning | 1.5 |
+
+# Phần 3: Hướng dẫn tự học chi tiết
+
+Thực hiện tuần tự từng bước dưới đây. Không bỏ qua bước nào.
+
+1. **Bước 1: Học khái niệm AI và Machine Learning (Mục 1.1 – 1.3)**
+
+   - Xem video: [What is Machine Learning? — Google Developers](https://www.youtube.com/watch?v=HcqpanDadyQ)
+   - Dùng AI (ChatGPT/Gemini) với prompt: *"Giải thích khái niệm Artificial Intelligence (AI) và Machine Learning (ML) bằng ngôn ngữ đơn giản. Vẽ sơ đồ quan hệ AI → ML → Deep Learning. Lấy ví dụ minh họa trong ngành ngân hàng."*
+   - Thực hành: Yêu cầu AI đưa ra 1 câu hỏi trắc nghiệm kiểm tra sự khác biệt giữa AI và ML, sau đó bạn tự trả lời rồi nhờ AI nhận xét.
+
+2. **Bước 2: Mối quan hệ giữa ML, Statistics và Data Mining (Mục 1.4)**
+
+   - Xem video: [Data Mining vs Machine Learning — Simplilearn](https://www.youtube.com/watch?v=PeMlggyqz0Y)
+   - Dùng AI với prompt: *"Đóng vai một chuyên gia phân tích dữ liệu, hãy giải thích ngắn gọn ranh giới giữa Data Mining, Statistics và Machine Learning. Khi nào dùng cái nào?"*
+   - Thực hành: Lấy 1 bài toán kinh doanh thực tế, hỏi AI xem nên dùng Statistics hay ML để giải quyết — lắng nghe lý do.
+
+3. **Bước 3: Phân loại Machine Learning (Mục 1.5)**
+
+   - Xem video: [Supervised vs Unsupervised Learning — Simplilearn](https://www.youtube.com/watch?v=cfj6yaYE86U)
+   - Dùng AI với prompt: *"Phân tích sự khác biệt giữa Supervised Learning, Unsupervised Learning và Reinforcement Learning. Cho tôi 1 ví dụ mỗi loại trong lĩnh vực tài chính và 1 ví dụ trong y tế."*
+   - Thực hành: Liệt kê 3 bài toán bạn gặp trong thực tế và nhờ AI phân loại xem nên dùng loại học máy nào — cùng với lý do.
+
+4. **Bước 4: Tự kiểm tra tổng hợp**
+
+   - Đóng toàn bộ video và tài liệu.
+   - Chuyển sang **Phần 6** và tự trả lời các câu hỏi. Nếu không trả lời được câu nào, hãy quay lại Bước tương ứng.
+
+5. **Bước 5: Ghi chép và nộp bài**
+
+   - Hoàn thành các yêu cầu ở **Phần 7** và nộp cho giảng viên trước giờ lên lớp.
+
+# Phần 4: Tài nguyên học tập chi tiết
+
+Tổng hợp tất cả video học tập cho buổi này:
+
+- [What is Machine Learning? — Google Developers](https://www.youtube.com/watch?v=HcqpanDadyQ)
+- [Data Mining vs Machine Learning — Simplilearn](https://www.youtube.com/watch?v=PeMlggyqz0Y)
+- [Supervised vs Unsupervised Learning — Simplilearn](https://www.youtube.com/watch?v=cfj6yaYE86U)
+
+# Phần 5: Bài tập thực hành nhỏ
+
+Thực hiện trong quá trình tự học:
+
+- Yêu cầu AI sinh 1 câu hỏi trắc nghiệm so sánh AI và ML, tự trả lời, rồi nhờ AI nhận xét.
+- Liệt kê 3 bài toán thực tế và nhờ AI phân loại (Supervised / Unsupervised / Reinforcement) kèm lý do.
+- Hỏi AI: "Nếu tôi có bộ dữ liệu doanh thu bán hàng 12 tháng, tôi dùng ML hay Statistics để dự báo tháng tiếp theo?" — ghi lại câu trả lời.
+
+# Phần 6: Bộ câu hỏi tự kiểm tra
+
+Hãy tự trả lời các câu sau **(không dùng AI hay tài liệu)**:
+
+1. Hệ thống gợi ý video của YouTube là AI hay Machine Learning? Tại sao? Nó thuộc loại học máy nào (Supervised / Unsupervised / Reinforcement)?
+2. Bài toán phân nhóm khách hàng dựa trên thói quen mua sắm (không biết trước khách hàng thuộc nhóm nào) là loại học máy gì? Tại sao không phải Supervised?
+3. Nếu bạn chỉ có tập dữ liệu gồm các đặc điểm của căn nhà (diện tích, số phòng ngủ) nhưng **KHÔNG** có giá bán thực tế, bạn có thể dùng Supervised Learning để dự đoán giá nhà không? Tại sao?
+4. Cho ví dụ về 1 bài toán mà Data Mining phù hợp hơn Machine Learning. Giải thích lý do.
+
+# Phần 7: Yêu cầu ghi chép và nộp bài
+
+Ghi chép ra một file Word hoặc viết tay và nộp cho giảng viên **trước giờ lên lớp**:
+
+1. 3 bài học lớn nhất bạn rút ra sau khi tự học toàn bộ các bước.
+2. 1 ví dụ bạn tự nghĩ ra về ứng dụng của Supervised Learning trong doanh nghiệp — giải thích tại sao nó là Supervised.
+3. 1 câu hỏi hoặc thắc mắc mà bạn chưa hiểu rõ, muốn giảng viên giải đáp thêm trên lớp.

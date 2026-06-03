@@ -1,0 +1,78 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 03 — Unit 5: Giải tích cho Deep Learning"
+author: "Sinh viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Tính được đạo hàm của các hàm số (mũ, logarit, hợp, sigmoid) và giải thích được đạo hàm riêng trong học sâu (CLO3).
+- **Ước lượng thời gian tự học ở nhà:** ~4 giờ.
+- **Hình thức kiểm tra trên lớp:** Quiz trắc nghiệm & Vấn đáp. Bạn sẽ không được nghe giảng lại lý thuyết.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc:
+
+- **Unit 5. Understanding Deep Learning: Derivatives**
+  - 5.1. Limits
+  - 5.2. Differential Coefficient and Derivatives
+  - 5.3. Differential Method
+  - 5.4. Difference Between Logarithmic and Exponential
+  - 5.5. Derivatives of Composite Functions
+  - 5.6. High Order Derivatives and Partial Derivatives
+  - 5.7. Derivative of the Sigmoid Function
+
+# Phần 3: Video / Tài liệu khuyên xem
+
+- **Tài liệu tham khảo về Đạo hàm:** [Wikipedia - Đạo hàm](https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1o_h%C3%A0m)
+
+# Phần 4: Prompt AI khuyên dùng
+
+Dưới đây là 2 prompt giúp bạn khai thác AI (Gemini/ChatGPT) để học sâu hơn:
+
+### Prompt 1: Nắm bắt Đạo hàm (Concept)
+```text
+Hãy giải thích khái niệm Đạo hàm (Derivative) một cách đơn giản nhất cho một người không giỏi toán. Hãy dùng ví dụ về một chiếc xe ô tô đang chạy để giải thích tốc độ thay đổi tức thời.
+```
+
+### Prompt 2: Chain Rule trong Học Sâu (Math-intuition)
+```text
+Trong Deep Learning, thuật toán Backpropagation (Lan truyền ngược) dựa hoàn toàn vào Quy tắc chuỗi (Chain Rule) của đạo hàm hàm hợp. Hãy giải thích tại sao chúng ta lại cần Chain Rule để cập nhật trọng số của mạng nơ-ron?
+```
+
+# Phần 5: Checklist kiểm tra mức độ hiểu
+
+Dùng checklist này để tự đánh giá:
+
+**Mức độ Nhớ/Hiểu (R/U):**
+- [ ] Tôi biết cách tính giới hạn (Limit) cơ bản.
+- [ ] Tôi nhớ được công thức đạo hàm của hàm $x^n$, $e^x$, $\ln(x)$.
+
+**Mức độ Vận dụng (Ap):**
+- [ ] Tôi có thể áp dụng Quy tắc chuỗi (Chain Rule) để tính đạo hàm của hàm hợp $y = f(g(x))$.
+- [ ] Tôi có thể tính đạo hàm riêng (Partial Derivative) của hàm $f(x, y) = x^2y + y^3$ theo biến $x$ và biến $y$.
+
+**Mức độ Phân tích/Đánh giá (An/Ev):**
+- [ ] Tôi hiểu được rằng Đạo hàm thể hiện "độ dốc" của đồ thị tại một điểm và tại sao Gradient Descent lại di chuyển ngược chiều đạo hàm để tìm điểm cực tiểu.
+- [ ] Tôi có thể tự thiết lập (induce) công thức đạo hàm của hàm Sigmoid: $S'(x) = S(x)(1 - S(x))$.
+
+# Phần 6: Câu hỏi thảo luận mở (Case Study)
+
+> Trong quá trình huấn luyện mạng nơ-ron sâu (Deep Neural Networks) sử dụng hàm kích hoạt Sigmoid, các nhà khoa học thường gặp hiện tượng "Vanishing Gradient" (Tiêu biến đạo hàm).
+> Dựa vào đồ thị và công thức đạo hàm của hàm Sigmoid, đạo hàm đạt giá trị cực đại là bao nhiêu? Nếu ta nhân liên tiếp các giá trị đạo hàm này (do Chain Rule) trong một mạng có 10 lớp, điều gì sẽ xảy ra với tín hiệu cập nhật (gradient) ở lớp đầu tiên?
+
+Hãy suy nghĩ và chuẩn bị câu trả lời để thảo luận trên lớp.
+
+# Phần 7: Hướng dẫn ôn tập
+
+- **Bài tập:** Hoàn thành file `SinhVien/Exercises/exercise-session-03.md`.
+- **Hình thức kiểm tra:** Làm bài trắc nghiệm nhanh và giảng viên sẽ gọi tên vấn đáp cá nhân.

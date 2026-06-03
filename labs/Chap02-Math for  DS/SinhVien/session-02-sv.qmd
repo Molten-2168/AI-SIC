@@ -1,0 +1,82 @@
+---
+title: "Math for Data Science"
+subtitle: "Buổi 02 — Unit 3 & Unit 4: Vector và Ma trận"
+author: "Sinh viên"
+lang: vi
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+# Phần 1: Thông tin chung
+
+- **Mục tiêu:** Tính toán được các phép toán trên vector, ma trận (nhân, chuyển vị, nghịch đảo, định thức, trị riêng) và độ tương đồng cosine (CLO2).
+- **Ước lượng thời gian tự học ở nhà:** ~5 giờ.
+- **Hình thức kiểm tra trên lớp:** Quiz trắc nghiệm & Tính toán nhanh. Bạn sẽ không được nghe giảng lại lý thuyết.
+
+# Phần 2: Bản đồ kiến thức
+
+Các khái niệm bạn cần nắm vững trước khi đến lớp, tương ứng với các mục sau trong Đề cương gốc:
+
+- **Unit 3. Understanding Data Science: Vector**
+  - 3.1. Vector
+  - 3.2. Vector Norm
+  - 3.3. Inner Product
+  - 3.4. Orthogonal Condition
+  - 3.5. Normal Vector
+  - 3.6. Cosine Similarity
+- **Unit 4. Understanding Data Science: Matrix**
+  - 4.1. Calculating Matrix
+  - 4.2. Reverse Matrix
+  - 4.3. Linear Transformation
+  - 4.4. Eigenvalues and Eigenvectors
+
+# Phần 3: Video / Tài liệu khuyên xem
+
+- **Tài liệu tham khảo về Không gian Vector:** [Wikipedia - Không gian vectơ](https://vi.wikipedia.org/wiki/Kh%C3%B4ng_gian_vect%C6%A1)
+
+# Phần 4: Prompt AI khuyên dùng
+
+Dưới đây là 2 prompt giúp bạn khai thác AI (Gemini/ChatGPT) để học sâu hơn:
+
+### Prompt 1: Nắm bắt Ma trận (Concept)
+```text
+Hãy giải thích phép nhân ma trận (Matrix Multiplication) bằng một ví dụ thực tế liên quan đến việc tính toán doanh thu của 3 cửa hàng bán 2 loại sản phẩm khác nhau. Tại sao kích thước của các ma trận phải thỏa mãn điều kiện NxM và MxP?
+```
+
+### Prompt 2: Trực giác về Trị riêng (Math-intuition)
+```text
+Hãy giải thích bằng trực giác hình học: Eigenvalue (Trị riêng) và Eigenvector (Vector riêng) là gì trong một phép biến đổi tuyến tính (Linear Transformation)? Tại sao nó lại quan trọng trong thuật toán giảm chiều dữ liệu PCA (Principal Component Analysis)?
+```
+
+# Phần 5: Checklist kiểm tra mức độ hiểu
+
+Dùng checklist này để tự đánh giá:
+
+**Mức độ Nhớ/Hiểu (R/U):**
+- [ ] Tôi biết khái niệm Vector Norm (chuẩn của vector).
+- [ ] Tôi hiểu khái niệm Cosine Similarity và cách nó đo lường góc giữa hai vector.
+
+**Mức độ Vận dụng (Ap):**
+- [ ] Tôi có thể thực hiện nhân hai ma trận bằng tay (kích thước nhỏ, VD: 2x2).
+- [ ] Tôi có thể tìm được ma trận chuyển vị (Transpose Matrix).
+
+**Mức độ Phân tích/Đánh giá (An/Ev):**
+- [ ] Tôi giải thích được ý nghĩa hình học của Tích vô hướng (Inner Product) bằng 0 (Orthogonal Condition - Điều kiện trực giao).
+- [ ] Tôi hiểu ý nghĩa của nghịch đảo ma trận (Reverse/Inverse Matrix) khi giải hệ phương trình tuyến tính.
+
+# Phần 6: Câu hỏi thảo luận mở (Case Study)
+
+> Trong các hệ thống gợi ý (Recommendation Systems) như Netflix hay Spotify, họ thường so sánh sở thích của hai người dùng bằng **Cosine Similarity** thay vì **Euclidean Distance**. 
+> Tại sao Cosine Similarity lại hiệu quả hơn khi so sánh độ tương đồng giữa hai người có tổng số lượt xem phim rất khác nhau nhưng lại có chung "gu" (thể loại) xem phim?
+
+Hãy suy nghĩ và chuẩn bị câu trả lời để thảo luận trên lớp.
+
+# Phần 7: Hướng dẫn ôn tập
+
+- **Bài tập:** Hoàn thành file `SinhVien/Exercises/exercise-session-02.md`.
+- **Hình thức kiểm tra:** Làm bài tính toán nhanh bằng giấy/bút và một số câu trắc nghiệm trên lớp.
