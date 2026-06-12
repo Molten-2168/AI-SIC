@@ -1,0 +1,911 @@
+---
+title: "20 Đề Tài Project — Môn Trí Tuệ Nhân Tạo"
+subtitle: "Yêu cầu chi tiết · Rubric chấm điểm · Dữ liệu & Công cụ gợi ý"
+author: "Giảng viên môn học"
+date: today
+lang: vi
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Danh mục đề tài"
+    theme: cosmo
+    number-sections: false
+    code-fold: true
+    highlight-style: github
+  pdf:
+    documentclass: article
+    papersize: a4
+    toc: true
+    number-sections: true
+    colorlinks: true
+    fontsize: 11pt
+---
+
+---
+
+> **Đối tượng:** Sinh viên khối Kinh tế (chủ yếu) · HTTT Quản lý · Khoa học Dữ liệu  
+> **Hình thức:** Làm nhóm 3–4 sinh viên · Có thể làm cá nhân đối với project ⭐⭐  
+> **Đánh giá:** Báo cáo viết + Demo notebook + Thuyết trình (10 phút/nhóm)  
+> **Ngôn ngữ lập trình:** Python (Jupyter Notebook / Google Colab)
+
+---
+
+## NHÓM A · PHÂN TÍCH & DỰ BÁO (Supervised Learning)
+
+*Gắn với Chương 3, 4, 5 — Phù hợp nhất với sinh viên Kinh tế*
+
+---
+
+### Project 01 · Dự báo Doanh số Bán hàng
+
+**Chương liên quan:** Ch.3 EDA · Ch.5 Supervised Learning  
+**Loại bài toán:** Regression · **Độ khó:** ⭐⭐ (Cơ bản)  
+**Đối tượng phù hợp:** Kinh tế, Quản trị kinh doanh, Marketing
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Một chuỗi bán lẻ có hàng chục cửa hàng trên nhiều tỉnh thành muốn **dự báo doanh thu tháng tới** theo từng sản phẩm và khu vực. Hiện tại ban quản lý vẫn dự báo thủ công dựa trên kinh nghiệm, dẫn đến tồn kho không hợp lý và lỡ cơ hội khuyến mãi.
+
+#### Mục tiêu project
+
+- Xây dựng mô hình dự báo doanh thu (regression) với sai số **RMSE thấp nhất có thể**.
+- So sánh ít nhất **3 thuật toán** (Linear Regression, Random Forest, Gradient Boosting).
+- Xác định **top 5 yếu tố ảnh hưởng lớn nhất** đến doanh số (Feature Importance).
+- Đề xuất **kịch bản "nếu-thì"**: nếu tăng ngân sách marketing 10%, doanh thu tăng bao nhiêu?
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Superstore Sales | [Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) | 9.994 đơn hàng, 4 năm |
+| Rossmann Store | [Kaggle](https://www.kaggle.com/c/rossmann-store-sales) | 1.115 cửa hàng, có yếu tố khuyến mãi |
+| Dữ liệu thực (bonus) | Liên hệ doanh nghiệp địa phương | +5 điểm nếu dùng data thực |
+
+#### Các bước thực hiện bắt buộc
+
+1. **EDA (15%):** Vẽ biểu đồ phân phối doanh thu, phân tích theo thời gian (trend, seasonality), heatmap tương quan.
+2. **Tiền xử lý (15%):** Xử lý missing values, outliers, encoding biến phân loại, feature engineering (tháng, quý, ngày lễ).
+3. **Xây dựng mô hình (30%):** Train/test split (80/20 hoặc time-based split), cross-validation 5-fold, hyperparameter tuning.
+4. **Đánh giá (20%):** Báo cáo RMSE, MAE, R² trên tập test. Vẽ biểu đồ Predicted vs Actual.
+5. **Phân tích kết quả & đề xuất (20%):** Feature importance plot, kịch bản kinh doanh, hạn chế mô hình.
+
+#### Yêu cầu đầu ra (Deliverables)
+
+- [ ] Jupyter Notebook có chú thích (markdown cell) giải thích từng bước
+- [ ] Báo cáo PDF tối đa 15 trang (không tính phụ lục)
+- [ ] Slide thuyết trình (tối đa 12 slides)
+- [ ] (Bonus) Dashboard Streamlit hoặc Gradio interactive
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| EDA & Visualisation chất lượng | 20 |
+| Pipeline tiền xử lý đầy đủ | 15 |
+| Triển khai ≥ 3 mô hình, so sánh | 25 |
+| Đánh giá đúng metric, phân tích lỗi | 20 |
+| Phân tích kinh doanh & đề xuất | 15 |
+| Presentation (rõ ràng, đúng giờ) | 5 |
+
+---
+
+### Project 02 · Phân loại Khách hàng Rời bỏ (Churn Prediction)
+
+**Chương liên quan:** Ch.3 EDA · Ch.5 Supervised Learning  
+**Loại bài toán:** Classification · **Độ khó:** ⭐⭐ (Cơ bản)  
+**Đối tượng phù hợp:** Kinh tế, Marketing, Tài chính
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Chi phí giữ chân 1 khách hàng cũ rẻ hơn 5–7 lần so với thu hút khách mới. Một công ty viễn thông cần **phát hiện sớm khách hàng có nguy cơ rời bỏ** trong 30 ngày tới để can thiệp bằng ưu đãi cá nhân hóa.
+
+#### Mục tiêu project
+
+- Xây dựng mô hình phân loại churn với **Recall ≥ 75%** (ưu tiên không bỏ sót khách rời đi).
+- Giải thích tại sao chọn Recall thay vì Accuracy làm metric chính trong bài toán này.
+- Xác định **nhóm khách hàng rủi ro cao nhất** (profile/persona).
+- Tính toán **ROI của chiến dịch giữ chân** dựa trên kết quả mô hình.
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Telco Customer Churn | [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) | 7.043 KH, 20 features |
+| IBM Telco Churn | [IBM Community](https://community.ibm.com/community/user/businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113) | Tương tự, có thêm biến |
+
+#### Các bước thực hiện bắt buộc
+
+1. **EDA:** Phân tích tỷ lệ churn, biểu đồ so sánh churners vs non-churners theo từng feature.
+2. **Xử lý class imbalance:** So sánh ít nhất 2 phương pháp (SMOTE, class_weight='balanced', undersampling).
+3. **Xây dựng mô hình:** Logistic Regression, Decision Tree, Random Forest, XGBoost (tối thiểu 3/4).
+4. **Đánh giá đúng cách:** Confusion matrix, Classification report, ROC-AUC curve, **Precision-Recall curve**.
+5. **Phân tích kinh doanh:** Tính toán số khách hàng cứu được, doanh thu bảo toàn ước tính, đề xuất chiến lược retention.
+
+#### Yêu cầu đầu ra (Deliverables)
+
+- [ ] Jupyter Notebook chạy được end-to-end
+- [ ] Báo cáo có phần **Business Impact Analysis** (tính ROI cụ thể)
+- [ ] Slide thuyết trình với persona của "khách hàng rủi ro cao"
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| EDA phân tích churn patterns | 20 |
+| Xử lý class imbalance đúng cách | 15 |
+| Triển khai ≥ 3 mô hình, chọn metric phù hợp | 25 |
+| Confusion matrix & ROC-AUC đúng và có giải thích | 20 |
+| Business Impact Analysis (ROI) | 20 |
+
+---
+
+### Project 03 · Dự đoán Giá Nhà / Căn hộ
+
+**Chương liên quan:** Ch.3 EDA · Ch.4 Probability · Ch.5 Supervised Learning  
+**Loại bài toán:** Regression · **Độ khó:** ⭐⭐ (Cơ bản)  
+**Đối tượng phù hợp:** Kinh tế, Tài chính, Bất động sản
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Các nhà đầu tư bất động sản và ngân hàng cần **định giá tài sản thế chấp chính xác**. Mô hình dự báo giá nhà tự động có thể giảm thời gian thẩm định từ 3 ngày xuống còn vài giây.
+
+#### Mục tiêu project
+
+- Xây dựng mô hình định giá với **R² ≥ 0.80** trên tập test.
+- Phân tích **top 10 yếu tố** ảnh hưởng giá nhà và giải thích ý nghĩa kinh tế.
+- Xây dựng **khoảng tin cậy 95%** cho mỗi dự báo giá (prediction interval).
+- Kiểm định **giả định hồi quy** (normality of residuals, homoscedasticity).
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Ames Housing | [Kaggle](https://www.kaggle.com/datasets/prevek18/ames-housing-dataset) | 79 features, 2.930 căn |
+| Vietnam Houses | [Kaggle](https://www.kaggle.com/datasets/ladoo/vietnamhouses) | Dữ liệu Việt Nam |
+| Batdongsan.com (scrape) | Tự thu thập | Bonus điểm |
+
+#### Các bước thực hiện bắt buộc
+
+1. **EDA:** Phân phối giá (skewness → log transform?), correlogram, phân tích giá theo khu vực.
+2. **Feature Engineering:** Tạo biến tổng hợp (age of house, total area = ground + basement...), xử lý categorical (ordinal vs nominal encoding).
+3. **Mô hình:** Linear Regression (baseline) → Ridge/Lasso (regularization) → Gradient Boosting / XGBoost.
+4. **Kiểm định giả định hồi quy:** Q-Q plot, residual plot, VIF (variance inflation factor) để kiểm tra đa cộng tuyến.
+5. **Explainability:** SHAP values — giải thích vì sao mô hình đưa ra giá X cho căn nhà Y cụ thể.
+
+#### Yêu cầu đầu ra (Deliverables)
+
+- [ ] Notebook đầy đủ với kiểm định giả định
+- [ ] **SHAP summary plot** và force plot cho ít nhất 2 căn nhà cụ thể
+- [ ] Báo cáo so sánh: "Căn nhà A giá 3 tỷ, mô hình dự báo bao nhiêu? Sai số bao nhiêu %?"
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| EDA & Feature Engineering sáng tạo | 20 |
+| Kiểm định giả định hồi quy | 15 |
+| So sánh ≥ 3 mô hình (baseline → advanced) | 25 |
+| SHAP explainability | 20 |
+| Phân tích & kết luận kinh tế | 20 |
+
+---
+
+### Project 04 · Phát hiện Gian lận Thẻ Tín dụng
+
+**Chương liên quan:** Ch.4 Probability · Ch.5 Supervised Learning  
+**Loại bài toán:** Binary Classification (Imbalanced) · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợp:** Tài chính, Ngân hàng, HTTT
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Tỷ lệ gian lận thẻ tín dụng trên toàn cầu chỉ khoảng 0.17% tổng giao dịch, nhưng thiệt hại hàng tỷ USD mỗi năm. Bài toán này là **điển hình của extreme class imbalance** — thách thức kỹ thuật lớn nhất trong tài chính thực tế.
+
+#### Mục tiêu project
+
+- Xây dựng mô hình phát hiện gian lận với **Precision-Recall AUC ≥ 0.75**.
+- Phân tích **trade-off giữa Precision và Recall**: ngân hàng nên ưu tiên cái nào? Tại sao?
+- Tính toán **chi phí của từng loại lỗi** (False Positive = phiền khách hàng; False Negative = mất tiền).
+- Đề xuất **ngưỡng quyết định (threshold) tối ưu** dựa trên cost-benefit analysis.
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Credit Card Fraud | [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) | 284.807 giao dịch, 492 gian lận |
+
+#### Các bước thực hiện bắt buộc
+
+1. **Phân tích imbalance:** Chứng minh Accuracy không phải metric phù hợp. Tính base rate.
+2. **Xử lý imbalance:** So sánh ít nhất 3 phương pháp: SMOTE, ADASYN, class_weight, undersampling.
+3. **Anomaly Detection (bonus):** Thử Isolation Forest hoặc Autoencoder cho unsupervised approach.
+4. **Cost-sensitive learning:** Định nghĩa cost matrix, tối ưu threshold bằng cost-benefit curve.
+5. **Báo cáo Precision@K:** Trong 100 giao dịch bị cảnh báo, có bao nhiêu thực sự là gian lận?
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| Phân tích class imbalance & giải thích tại sao Accuracy sai | 20 |
+| Xử lý imbalance ≥ 3 phương pháp, so sánh | 20 |
+| PR-AUC curve, cost-benefit analysis | 25 |
+| Threshold optimization có lý giải kinh doanh | 20 |
+| Bonus: Anomaly detection approach | +10 |
+
+---
+
+### Project 05 · Dự báo Rủi ro Tín dụng / Xếp hạng Tín dụng
+
+**Chương liên quan:** Ch.4 Probability · Ch.5 Supervised Learning  
+**Loại bài toán:** Classification · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợt:** Tài chính, Ngân hàng, Kinh tế
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Các ngân hàng và công ty Fintech cần đánh giá khả năng trả nợ của người vay trước khi phê duyệt khoản vay. **Credit Scoring** là ứng dụng ML phổ biến nhất trong ngành tài chính, với thị trường toàn cầu trị giá hàng chục tỷ USD.
+
+#### Mục tiêu project
+
+- Xây dựng **credit scorecard** (thang điểm từ 300–850 tương tự FICO score).
+- Đạt **Gini Coefficient ≥ 0.40** hoặc **AUC ≥ 0.70** trên tập test.
+- Phân tích **Weight of Evidence (WoE)** cho từng biến — yêu cầu bắt buộc trong ngân hàng.
+- Đảm bảo mô hình **không bị phân biệt đối xử** (fairness): kiểm tra theo giới tính, độ tuổi.
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Give Me Some Credit | [Kaggle](https://www.kaggle.com/c/GiveMeSomeCredit) | 150.000 records |
+| Home Credit Default | [Kaggle](https://www.kaggle.com/c/home-credit-default-risk) | Dataset lớn, thực tế nhất |
+
+#### Các bước thực hiện bắt buộc
+
+1. **WoE & IV Analysis:** Tính WoE và Information Value (IV) cho từng biến. Chỉ giữ biến IV > 0.02.
+2. **Scorecard development:** Chuyển đổi log-odds của Logistic Regression thành điểm số (points-to-double-odds).
+3. **Model validation:** KS statistic, Gini coefficient, PSI (Population Stability Index).
+4. **Fairness check:** So sánh approval rate theo nhóm nhân khẩu học. Có bias không?
+5. **Business scenario:** Nếu ngưỡng cắt là 600 điểm, approval rate là bao nhiêu? Expected loss là bao nhiêu?
+
+---
+
+## NHÓM B · PHÂN KHÚC & KHÁM PHÁ (Unsupervised Learning)
+
+*Gắn với Chương 3, 6 — Rất phù hợp với Marketing & Kinh tế*
+
+---
+
+### Project 06 · Phân khúc Khách hàng RFM + K-means
+
+**Chương liên quan:** Ch.3 EDA · Ch.6 Unsupervised Learning  
+**Loại bài toán:** Clustering · **Độ khó:** ⭐⭐ (Cơ bản)  
+**Đối tượng phù hợp:** Kinh tế, Marketing, QTKD
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Chiến lược marketing "một size cho tất cả" không còn hiệu quả. Một nhà bán lẻ online muốn **chia khách hàng thành các nhóm có hành vi tương đồng** để cá nhân hóa email marketing, loyalty program và ngân sách quảng cáo.
+
+#### Mục tiêu project
+
+- Xây dựng **RFM model** và phân khúc khách hàng thành ít nhất 5 nhóm có ý nghĩa kinh doanh.
+- Đặt tên và mô tả **persona** cho từng nhóm (Champions, Loyal, At-Risk, Lost, New...).
+- Đề xuất **chiến lược marketing khác biệt** cho từng nhóm với ngân sách cụ thể.
+- So sánh kết quả K-means với phân khúc RFM truyền thống (dựa trên ngưỡng cố định).
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Online Retail II | [UCI](https://archive.ics.uci.edu/dataset/502/online+retail+ii) | 1M+ giao dịch |
+| E-Commerce Dataset | [Kaggle](https://www.kaggle.com/datasets/carrie1/ecommerce-data) | UK retailer |
+
+#### Các bước thực hiện bắt buộc
+
+1. **Tính toán RFM:** Recency (ngày từ lần mua cuối), Frequency (số đơn hàng), Monetary (tổng chi tiêu).
+2. **Chuẩn hóa & xử lý outlier:** Log transform cho Monetary, StandardScaler.
+3. **Xác định K tối ưu:** Elbow method + Silhouette score. Giải thích tại sao chọn K=X.
+4. **Visualize clusters:** Scatter plot 2D (dùng PCA để giảm xuống 2 chiều), 3D plot RFM.
+5. **Business interpretation:** Bảng tóm tắt đặc điểm từng cluster, đề xuất action cụ thể (ví dụ: gửi voucher 20% cho nhóm At-Risk, chương trình VIP cho Champions).
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| Tính toán RFM đúng & có giải thích | 20 |
+| Xác định K tối ưu (Elbow + Silhouette) | 20 |
+| Visualization cluster rõ ràng | 20 |
+| Persona & mô tả đặc điểm từng nhóm | 20 |
+| Kế hoạch marketing cụ thể có ngân sách | 20 |
+
+---
+
+### Project 07 · Phân tích Giỏ hàng & Gợi ý Sản phẩm (Market Basket)
+
+**Chương liên quan:** Ch.6 Unsupervised Learning  
+**Loại bài toán:** Association Rules · **Độ khó:** ⭐⭐ (Cơ bản)  
+**Đối tượng phù hợp:** Kinh tế, Marketing, TMĐT
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Amazon tăng 35% doanh thu nhờ tính năng "Khách hàng cũng mua..." (recommendation). Một siêu thị hoặc sàn TMĐT Việt Nam muốn **khai phá luật kết hợp** để tối ưu layout quầy hàng, bundle sản phẩm và banner gợi ý.
+
+#### Mục tiêu project
+
+- Tìm ra **top 20 luật kết hợp** có Support ≥ 0.01, Confidence ≥ 0.5, Lift ≥ 2.
+- Giải thích ý nghĩa kinh doanh của **ít nhất 5 luật cụ thể**.
+- Thiết kế **sơ đồ layout quầy hàng** dựa trên sản phẩm hay mua cùng nhau.
+- Tính toán **tác động dự kiến lên doanh thu** nếu áp dụng cross-selling.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Tiền xử lý basket data:** Chuyển dữ liệu dạng giao dịch thành transaction matrix (binary matrix).
+2. **Apriori / FP-Growth:** Sử dụng thư viện `mlxtend`. So sánh tốc độ giữa Apriori và FP-Growth trên cùng dataset.
+3. **Lọc và sắp xếp luật:** Filter theo Support, Confidence, Lift. Tạo heatmap các cặp sản phẩm thường đi kèm.
+4. **Phân tích theo mùa vụ (nếu data cho phép):** Luật khác nhau thế nào giữa ngày thường và cuối tuần/lễ?
+5. **Đề xuất ứng dụng thực tế:** Layout cửa hàng, bundle sản phẩm, thiết kế trang product detail page.
+
+---
+
+### Project 08 · Phân cụm và Định vị Phân khúc Thị trường
+
+**Chương liên quan:** Ch.6 Unsupervised Learning · Ch.3 EDA  
+**Loại bài toán:** Clustering + Dimensionality Reduction · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợp:** Kinh tế, Marketing, QTKD
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Một thương hiệu FMCG (hàng tiêu dùng nhanh) muốn **tái định vị sản phẩm** và xác định phân khúc thị trường mục tiêu dựa trên dữ liệu khảo sát người tiêu dùng. Kết quả sẽ ảnh hưởng đến chiến lược định giá và truyền thông.
+
+#### Mục tiêu project
+
+- Xây dựng **bản đồ định vị thương hiệu** (perceptual map) bằng PCA.
+- So sánh 3 thuật toán: K-means, DBSCAN, Agglomerative Clustering.
+- Xác định **phân khúc "ngách" chưa được khai thác** (white space analysis).
+- Đề xuất **chiến lược STP** (Segmentation–Targeting–Positioning) hoàn chỉnh.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Thu thập dữ liệu:** Tự thiết kế bảng khảo sát Google Form (20–30 câu Likert scale) hoặc dùng dataset sẵn có.
+2. **PCA:** Giảm xuống 2–3 thành phần chính. Giải thích ý nghĩa kinh tế của từng PC.
+3. **So sánh thuật toán clustering:** K-means (elbow), DBSCAN (ε và minPts), Agglomerative (dendrogram).
+4. **Perceptual map:** Biplot trong không gian PCA với các thương hiệu được overlay.
+5. **STP Report:** Báo cáo Segmentation–Targeting–Positioning theo chuẩn marketing.
+
+---
+
+## NHÓM C · PHÂN TÍCH VĂN BẢN & CẢM XÚC (NLP & LLM)
+
+*Gắn với Chương 7, 10 — Phù hợp mọi ngành*
+
+---
+
+### Project 09 · Phân tích Cảm xúc Đánh giá Sản phẩm (Sentiment Analysis)
+
+**Chương liên quan:** Ch.7 NLP · Ch.10 LLM  
+**Loại bài toán:** Text Classification · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợt:** Tất cả ngành
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Một thương hiệu Việt Nam nhận hàng nghìn bình luận mỗi ngày trên Shopee, Tiki, Facebook. Đọc thủ công là bất khả thi. **AI phân tích cảm xúc tự động** giúp phát hiện điểm đau của khách hàng trong vòng vài phút thay vì vài tuần.
+
+#### Mục tiêu project
+
+- Xây dựng mô hình phân loại cảm xúc 3 lớp: **Tích cực / Tiêu cực / Trung lập** với F1 ≥ 0.75.
+- Thực hiện **Aspect-Based Sentiment Analysis (ABSA)**: cảm xúc theo từng khía cạnh (giao hàng, chất lượng, giá cả, dịch vụ).
+- Xây dựng **word cloud** riêng cho từng nhóm cảm xúc.
+- Đề xuất **top 3 vấn đề cần cải thiện** dựa trên tần suất bình luận tiêu cực.
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| Amazon Reviews | [Kaggle](https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews) | 568.454 reviews |
+| VLSP Vietnamese SA | [Hugging Face](https://huggingface.co/datasets/uitnlp/ViSD4SA) | Tiếng Việt |
+| Tự scrape Shopee/Tiki | BeautifulSoup + Selenium | +10 điểm bonus |
+
+#### Các bước thực hiện bắt buộc
+
+1. **Text preprocessing:** Tokenization, stop words removal, lemmatization/stemming. Với tiếng Việt: dùng `underthesea` hoặc `pyvi`.
+2. **Feature extraction:** So sánh Bag-of-Words, TF-IDF, và Word Embeddings (Word2Vec / GloVe).
+3. **Mô hình cơ bản:** Naïve Bayes, Logistic Regression với TF-IDF.
+4. **Mô hình nâng cao:** Sử dụng HuggingFace pipeline (`sentiment-analysis`) với mô hình pretrained.
+5. **ABSA:** Xác định aspect terms và phân loại cảm xúc cho từng aspect. Có thể dùng rule-based hoặc few-shot prompting.
+6. **Dashboard báo cáo:** Biểu đồ tỷ lệ cảm xúc theo thời gian, top negative keywords.
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| Text preprocessing đầy đủ, đúng cách | 15 |
+| So sánh ≥ 3 phương pháp (TF-IDF, Embedding, Pretrained) | 25 |
+| ABSA — aspect extraction & sentiment | 25 |
+| Visualization & word cloud chất lượng | 15 |
+| Business insight & đề xuất cải thiện | 20 |
+
+---
+
+### Project 10 · Chatbot Tư vấn Sinh viên với RAG
+
+**Chương liên quan:** Ch.7 NLP · Ch.10 LLM  
+**Loại bài toán:** Retrieval-Augmented Generation · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợp:** HTTT Quản lý, Khoa học Dữ liệu
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Phòng đào tạo nhận hàng trăm câu hỏi trùng lặp mỗi ngày: học phí bao nhiêu? Lịch thi khi nào? Điều kiện tốt nghiệp là gì? Chatbot AI với RAG có thể trả lời **24/7** dựa trên tài liệu chính thức của trường.
+
+#### Mục tiêu project
+
+- Xây dựng chatbot có thể trả lời đúng **≥ 80% câu hỏi** trong bộ test cases tự xây dựng.
+- Chatbot phải **trích dẫn nguồn tài liệu** cụ thể cho mỗi câu trả lời (không hallucinate).
+- Đánh giá **hallucination rate** — tỷ lệ câu trả lời sai lệch so với tài liệu gốc.
+- Xây dựng **giao diện web** đơn giản dùng Streamlit hoặc Gradio.
+
+#### Kiến trúc kỹ thuật bắt buộc
+
+```
+Tài liệu PDF/Word
+      ↓
+Text Chunking (chunk_size=500, overlap=50)
+      ↓
+Embedding (sentence-transformers / text-embedding-ada-002)
+      ↓
+Vector Store (FAISS hoặc ChromaDB)
+      ↓
+Query → Retrieve Top-K chunks → LLM (Gemini / GPT / Llama) → Answer
+```
+
+#### Các bước thực hiện bắt buộc
+
+1. **Thu thập & chuẩn bị tài liệu:** PDF quy chế học vụ, thông báo học phí, chương trình đào tạo (tối thiểu 5 tài liệu).
+2. **Document processing:** PyMuPDF/pdfplumber để extract text. Chunking strategy (fixed vs semantic).
+3. **Vector database:** Setup FAISS hoặc ChromaDB. Embedding với `sentence-transformers`.
+4. **RAG pipeline:** LangChain `RetrievalQA` chain. System prompt engineering để giảm hallucination.
+5. **Evaluation:** Tự xây dựng 30 câu hỏi test. Chấm điểm theo: Correctness, Faithfulness, Relevance.
+6. **UI:** Streamlit app với lịch sử hội thoại và nút "Xem nguồn tài liệu".
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| RAG pipeline hoạt động đúng | 25 |
+| Chất lượng câu trả lời (30 test cases) | 25 |
+| Trích dẫn nguồn & giảm hallucination | 20 |
+| Giao diện UI Streamlit/Gradio | 15 |
+| Phân tích thất bại & đề xuất cải thiện | 15 |
+
+---
+
+### Project 11 · Hệ thống Tóm tắt Tin tức Tài chính Tự động
+
+**Chương liên quan:** Ch.7 NLP · Ch.10 LLM  
+**Loại bài toán:** Summarization + Topic Modeling · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợp:** Kinh tế, Tài chính
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Các nhà đầu tư cá nhân và phân tích viên tài chính cần đọc hàng chục bài báo mỗi ngày. AI tự động thu thập, phân loại và tóm tắt tin tức giúp họ **nắm bắt thông tin thị trường trong 5 phút** thay vì 2 giờ.
+
+#### Mục tiêu project
+
+- Thu thập tối thiểu **500 bài báo tài chính** trong 3 tháng gần nhất.
+- Phân loại bài viết thành ≥ 5 chủ đề bằng **LDA Topic Modeling**.
+- Tóm tắt mỗi bài trong 3–5 câu sử dụng LLM, **đánh giá bằng ROUGE score**.
+- Phát hiện **xu hướng nổi bật** theo tuần và trực quan hóa trên timeline.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Web scraping:** Thu thập bài từ cafef.vn, vietstock.vn, vnexpress.net (mục tài chính). Dùng `requests` + `BeautifulSoup`. Tôn trọng robots.txt.
+2. **Text preprocessing tiếng Việt:** `underthesea` cho word segmentation, loại stop words tài chính.
+3. **LDA Topic Modeling:** Gensim hoặc sklearn. Xác định số chủ đề tối ưu bằng coherence score. Đặt tên chủ đề có ý nghĩa.
+4. **Summarization:** HuggingFace `summarization` pipeline (facebook/bart-large-cnn hoặc mT5). Đánh giá bằng ROUGE-1, ROUGE-2, ROUGE-L.
+5. **Dashboard:** Streamlit app với feed tin tức, bộ lọc theo chủ đề, timeline trend.
+
+---
+
+### Project 12 · Phân tích Xu hướng Tuyển dụng AI/Data tại Việt Nam
+
+**Chương liên quan:** Ch.3 EDA · Ch.7 NLP  
+**Loại bài toán:** Text Mining + Clustering · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợt:** Tất cả ngành
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Sinh viên AI cần biết thị trường lao động đang cần kỹ năng gì. Project này giúp **lập bản đồ kỹ năng AI/Data tại Việt Nam năm 2025** dựa trên phân tích thực tế hàng nghìn tin tuyển dụng.
+
+#### Mục tiêu project
+
+- Thu thập ≥ 500 tin tuyển dụng ngành IT/AI/Data tại Việt Nam.
+- Xây dựng **skill taxonomy**: top 30 kỹ năng được yêu cầu nhiều nhất, theo cấp độ (junior/senior).
+- Phân cụm vị trí công việc thành **5–8 nhóm role** khác biệt.
+- Phân tích **xu hướng theo thời gian**: kỹ năng nào đang tăng/giảm yêu cầu?
+
+#### Các bước thực hiện bắt buộc
+
+1. **Thu thập dữ liệu:** Scrape TopCV.vn, ITviec.com, LinkedIn Jobs (tối thiểu 500 JD).
+2. **NER (Named Entity Recognition):** Trích xuất skill names từ JD — dùng rule-based (danh sách keyword) hoặc spaCy NER.
+3. **Skill frequency analysis:** TF-IDF đánh trọng số kỹ năng. Co-occurrence matrix (kỹ năng nào hay đi kèm nhau?).
+4. **Job clustering:** K-means trên skill vectors. Đặt tên từng cluster (Data Engineer, ML Engineer, Business Analyst...).
+5. **Báo cáo cuối:** "Nếu tôi là sinh viên mới ra trường ngành kinh tế muốn làm Data Analyst, tôi cần học gì?"
+
+---
+
+## NHÓM D · THỊ GIÁC MÁY TÍNH & DEEP LEARNING
+
+*Gắn với Chương 8, 9 — Phù hợt HTTT & Khoa học Dữ liệu*
+
+---
+
+### Project 13 · Kiểm soát Chất lượng Sản phẩm bằng Ảnh (Visual QC)
+
+**Chương liên quan:** Ch.8 Neural Network · Ch.9 CNN  
+**Loại bài toán:** Image Classification · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợp:** HTTT, Khoa học Dữ liệu, Sản xuất
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Kiểm soát chất lượng thủ công tốn kém và thiếu nhất quán. Nhà máy sản xuất điện tử muốn **tự động phân loại sản phẩm đạt/lỗi** từ ảnh chụp với độ chính xác ≥ 95% để thay thế kiểm tra thị giác bằng mắt người.
+
+#### Mục tiêu project
+
+- Xây dựng CNN phân loại ảnh sản phẩm đạt/lỗi với **Accuracy ≥ 90%, Recall ≥ 95%** (không bỏ sót sản phẩm lỗi).
+- Sử dụng **Transfer Learning** (VGG16, ResNet50, EfficientNet) thay vì train from scratch.
+- Visualize **vùng quyết định** bằng Grad-CAM — chứng minh mô hình "nhìn" đúng chỗ.
+- Tính toán **tốc độ inference**: xử lý bao nhiêu ảnh/giây? Có khả thi cho real-time không?
+
+#### Các bước thực hiện bắt buộc
+
+1. **Data preparation:** Chia train/val/test (70/15/15). Data augmentation (rotation, flip, brightness) để tăng robustness.
+2. **Baseline CNN:** Tự xây dựng CNN 3–5 lớp. Đánh giá overfitting bằng learning curves.
+3. **Transfer Learning:** Freeze base layers → fine-tune top layers → unfreeze và train toàn bộ (3-phase).
+4. **Grad-CAM:** Visualize attention map trên ảnh test — mô hình tập trung vào vùng nào?
+5. **Inference optimization:** So sánh batch inference vs single image. Đo thời gian xử lý.
+
+#### Dữ liệu gợi ý
+
+| Nguồn | Link | Ghi chú |
+|-------|------|---------|
+| MVTec AD Dataset | [MVTec](https://www.mvtec.com/company/research/datasets/mvtec-ad) | 15 loại sản phẩm |
+| Casting Defect | [Kaggle](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) | 7.348 ảnh |
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| Baseline CNN + learning curves | 15 |
+| Transfer Learning đúng 3-phase | 25 |
+| Accuracy ≥ 90%, Recall ≥ 95% trên test set | 25 |
+| Grad-CAM visualization & giải thích | 20 |
+| Inference speed analysis | 15 |
+
+---
+
+### Project 14 · Dự báo Xu hướng Giá Cổ phiếu với LSTM
+
+**Chương liên quan:** Ch.9 RNN/LSTM  
+**Loại bài toán:** Time Series Forecasting · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợp:** Tài chính, Khoa học Dữ liệu
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Dự báo giá cổ phiếu là "bài toán cực khó" trong tài chính — thị trường hiệu quả (Efficient Market Hypothesis) cho rằng giá đã phản ánh toàn bộ thông tin. Project này vừa **ứng dụng LSTM cho chuỗi thời gian** vừa **tư duy phê phán về giới hạn của mô hình**.
+
+#### Mục tiêu project
+
+- So sánh 4 phương pháp: ARIMA, Prophet, LSTM, Transformer (tối thiểu 3/4).
+- Dự báo **xu hướng ngắn hạn (7 ngày tới)** với khoảng tin cậy 80%.
+- Phân tích **khi nào mô hình thất bại** (market shock, earnings announcement).
+- Thảo luận nghiêm túc về **rủi ro và giới hạn đạo đức** của việc dùng AI để giao dịch chứng khoán.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Data collection:** `yfinance` (Yahoo Finance API) hoặc VNStock cho cổ phiếu Việt Nam. Ít nhất 3 năm dữ liệu.
+2. **Feature engineering:** Tính các chỉ số kỹ thuật: RSI, MACD, Bollinger Bands, Volume. Thêm sentiment score từ tin tức (nếu có).
+3. **Sliding window approach:** Xây dựng sequences (input: T ngày, output: 1 ngày). Thử T = 30, 60, 90.
+4. **LSTM architecture:** Stacked LSTM (2–3 layers), Dropout regularization. Vẽ training vs validation loss.
+5. **Backtesting:** Giả lập chiến lược giao dịch đơn giản (mua khi predict tăng, bán khi predict giảm) trên dữ liệu test. Tính Sharpe Ratio.
+6. **Ethical discussion:** 1 trang thảo luận về insider trading risk, market manipulation, và EMH.
+
+---
+
+### Project 15 · Hệ thống Điểm danh Tự động bằng Nhận diện Khuôn mặt
+
+**Chương liên quan:** Ch.1 AI Applications · Ch.9 CNN  
+**Loại bài toán:** Face Recognition · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợp:** HTTT, Khoa học Dữ liệu
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Điểm danh thủ công tốn 5–10 phút mỗi buổi học. Hệ thống AI nhận diện khuôn mặt có thể **tự động điểm danh 30 sinh viên trong 30 giây**. Đây cũng là cơ hội thảo luận về quyền riêng tư và đạo đức AI.
+
+#### Mục tiêu project
+
+- Hệ thống nhận diện đúng **≥ 95% trong điều kiện ánh sáng bình thường**.
+- Xử lý trường hợp **khuôn mặt chưa đăng ký** (stranger rejection).
+- Lưu log điểm danh vào database (SQLite) và xuất báo cáo.
+- Viết báo cáo 1 trang về **ethical implications**: bias, privacy, consent.
+
+#### Kiến trúc kỹ thuật
+
+```
+Camera/Ảnh đầu vào
+      ↓
+Face Detection (OpenCV Haar Cascade / MTCNN)
+      ↓
+Face Alignment & Cropping
+      ↓
+Embedding Extraction (FaceNet / DeepFace)
+      ↓
+1-shot Matching (cosine similarity vs registered embeddings)
+      ↓
+Attendance Database (SQLite)
+```
+
+#### Các bước thực hiện bắt buộc
+
+1. **Dataset cá nhân:** Thu thập ≥ 20 ảnh mỗi người, nhiều góc độ và điều kiện ánh sáng.
+2. **Face detection:** OpenCV (fast) hoặc MTCNN (chính xác hơn). So sánh.
+3. **Embedding:** DeepFace với backend FaceNet hoặc ArcFace.
+4. **1-shot matching:** Cosine similarity với threshold. Chọn threshold qua ROC curve.
+5. **Stranger detection:** Khuôn mặt có similarity < threshold → đánh dấu là "Unknown".
+6. **Giao diện:** Tkinter hoặc Streamlit. Hiển thị ảnh live + tên + confidence score.
+7. **Ethics report:** Bias theo giới tính/màu da, quyền xóa dữ liệu, consent form.
+
+---
+
+## NHÓM E · HỆ THỐNG AI TÍCH HỢP & LLM
+
+*Gắn với Chương 10, 11 — Phù hợp HTTT & Khoa học Dữ liệu*
+
+---
+
+### Project 16 · Hệ thống Gợi ý Cá nhân hóa (Recommendation System)
+
+**Chương liên quan:** Ch.6 Unsupervised · Ch.10 LLM  
+**Loại bài toán:** Recommendation · **Độ khó:** ⭐⭐⭐ (Trung bình)  
+**Đối tượng phù hợp:** HTTT, Kinh tế, Khoa học Dữ liệu
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Netflix tăng 80% thời gian xem nhờ recommendation engine. Một nền tảng học trực tuyến (hoặc thư viện số) muốn **gợi ý nội dung phù hợp** để tăng engagement và thời gian sử dụng.
+
+#### Mục tiêu project
+
+- Triển khai và so sánh ít nhất **3 phương pháp**: Collaborative Filtering, Content-Based, Hybrid.
+- Đánh giá bằng **Precision@10, Recall@10, NDCG@10**.
+- Giải quyết **cold-start problem**: gợi ý gì khi user/item mới chưa có lịch sử?
+- Xây dựng **A/B test framework** đơn giản để so sánh hiệu quả của các thuật toán.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Collaborative Filtering:** Matrix Factorization (SVD) với thư viện `Surprise`.
+2. **Content-Based:** TF-IDF trên mô tả sản phẩm/nội dung → cosine similarity.
+3. **Neural approach (bonus):** Neural Collaborative Filtering hoặc sentence embeddings.
+4. **Cold-start strategy:** Popularity-based fallback + demographic filtering.
+5. **Offline evaluation:** Leave-one-out cross-validation. Tính Precision@10, NDCG@10.
+6. **Demo UI:** Nhập tên user → hiển thị top 10 gợi ý với lý do ("Vì bạn đã xem X...").
+
+---
+
+### Project 17 · AI Agent Phân tích Báo cáo Tài chính
+
+**Chương liên quan:** Ch.10 LLM · Ch.11 AI Project Planning  
+**Loại bài toán:** LLM Application · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợt:** Tài chính, Kinh tế, HTTT
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Phân tích viên tài chính mất 4–6 giờ để đọc và tóm tắt 1 báo cáo thường niên. AI agent có thể thực hiện việc này trong **dưới 2 phút** — trích xuất chỉ số, so sánh ngành, và sinh ra báo cáo phân tích.
+
+#### Mục tiêu project
+
+- Trích xuất tự động **≥ 20 chỉ số tài chính** từ báo cáo PDF (P/E, ROE, Debt/Equity, Revenue growth...).
+- So sánh với **trung bình ngành** và **đối thủ cạnh tranh**.
+- Sinh **báo cáo phân tích tự động** dài 1 trang theo template chuẩn.
+- Đánh giá độ chính xác bằng cách so với báo cáo analyst thực tế.
+
+#### Kiến trúc kỹ thuật
+
+```
+PDF Annual Report
+      ↓
+PDF Parser (PyMuPDF) → Structured Text
+      ↓
+LLM Extraction Agent (LangChain + Gemini/GPT)
+      ↓ extract key metrics
+Financial KPI Table (Pandas DataFrame)
+      ↓
+Industry Comparison (yfinance / scraped data)
+      ↓
+Report Generation (LLM) → PDF/HTML output
+```
+
+#### Các bước thực hiện bắt buộc
+
+1. **PDF processing:** `PyMuPDF` extract text và bảng số liệu. Xử lý bảng phức tạp (header merge, multi-page).
+2. **Structured extraction:** Few-shot prompting để LLM extract metrics vào JSON format.
+3. **Validation:** So sánh số liệu extract với nguồn đánh tin cậy (CafeF, Vietstock).
+4. **Prompt engineering:** System prompt cẩn thận để tránh hallucinate số liệu tài chính.
+5. **Report generation:** Jinja2 template + LLM để sinh báo cáo có cấu trúc.
+6. **Benchmark:** So sánh báo cáo tự động với báo cáo analyst thực (manual grading).
+
+---
+
+### Project 18 · Dự báo Nhu cầu (Demand Forecasting) cho Chuỗi Cung ứng
+
+**Chương liên quan:** Ch.5 Supervised · Ch.9 LSTM  
+**Loại bài toán:** Time Series Forecasting + Optimization · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợp:** Kinh tế, Logistics, Quản lý vận hành
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Walmart tiết kiệm hàng tỷ USD mỗi năm nhờ demand forecasting chính xác. Một chuỗi siêu thị muốn **dự báo nhu cầu sản phẩm theo tuần** để tối ưu tồn kho — tránh hết hàng (lost sales) và thừa hàng (carrying cost).
+
+#### Mục tiêu project
+
+- So sánh ≥ 4 phương pháp forecasting: ARIMA, Prophet, LightGBM, LSTM.
+- Đánh giá bằng **MASE (Mean Absolute Scaled Error)** — metric tiêu chuẩn cho demand forecasting.
+- Mô phỏng **tác động lên tồn kho**: giảm stockout rate bao nhiêu %? Tiết kiệm chi phí bao nhiêu?
+- Xây dựng **forecast hierarchy**: national → regional → store level.
+
+#### Các bước thực hiện bắt buộc
+
+1. **EDA time series:** Decomposition (trend, seasonality, residuals). Kiểm định stationarity (ADF test).
+2. **ARIMA / SARIMA:** Box-Jenkins methodology. Auto-ARIMA để tự động chọn (p,d,q).
+3. **Prophet:** Facebook Prophet với holidays Việt Nam. Phân tích changepoints.
+4. **ML approach:** LightGBM với lag features, rolling statistics, day-of-week, month dummies.
+5. **LSTM:** Multivariate LSTM — dùng thêm features ngoài giá.
+6. **Inventory simulation:** Tính Service Level, Safety Stock, Reorder Point dựa trên forecast.
+
+---
+
+### Project 19 · Hệ thống Phát hiện Nội dung Độc hại (Content Moderation)
+
+**Chương liên quan:** Ch.7 NLP · Ch.10 Fine-tuning LLM  
+**Loại bài toán:** Text Classification (Fine-tuning) · **Độ khó:** ⭐⭐⭐⭐ (Nâng cao)  
+**Đối tượng phù hợt:** HTTT, Khoa học Dữ liệu
+
+#### Bối cảnh & Vấn đề kinh doanh
+
+Các nền tảng mạng xã hội Việt Nam nhận hàng triệu bình luận mỗi ngày. Kiểm duyệt thủ công là bất khả thi. AI moderation giúp **tự động phát hiện hate speech, spam, thông tin sai lệch** trước khi gây tác hại.
+
+#### Mục tiêu project
+
+- Fine-tune **PhoBERT** trên dataset tiếng Việt với **F1-macro ≥ 0.75**.
+- So sánh fine-tuning toàn bộ vs **LoRA (PEFT)** — giảm bao nhiêu % tham số cần train?
+- Phân tích **bias của mô hình**: có xu hướng gắn nhãn sai với nhóm người cụ thể không?
+- Deploy thành **REST API** với FastAPI để nhận văn bản và trả về kết quả.
+
+#### Các bước thực hiện bắt buộc
+
+1. **Dataset:** ViHSD (Vietnamese Hate Speech Detection) hoặc UIT-ViCTSD. Phân tích label distribution.
+2. **Baseline:** TF-IDF + Logistic Regression (fast baseline để so sánh).
+3. **Fine-tuning PhoBERT:** HuggingFace `Trainer` API. Learning rate schedule, warmup steps.
+4. **LoRA (PEFT):** `peft` library. So sánh accuracy vs parameter efficiency.
+5. **Bias analysis:** Kiểm tra False Positive rate theo giới tính, vùng miền, chủ đề nhạy cảm.
+6. **FastAPI deployment:** POST `/predict` nhận `{"text": "..."}` trả về `{"label": "...", "confidence": 0.95}`.
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| Baseline vs Fine-tuning so sánh rõ | 20 |
+| PhoBERT fine-tuning đúng workflow | 25 |
+| LoRA so sánh với full fine-tuning | 20 |
+| Bias analysis nghiêm túc | 20 |
+| FastAPI deployment hoạt động | 15 |
+
+---
+
+### Project 20 · Kế hoạch Kinh doanh AI từ Design Thinking *(Capstone)*
+
+**Chương liên quan:** Ch.11 Starting an AI Project · Ch.1–10 tổng hợp  
+**Loại bài toán:** End-to-end AI Project Planning · **Độ khó:** ⭐⭐⭐ (Trung bình, nhưng toàn diện)  
+**Đối tượng phù hợp:** Tất cả ngành — **Project nhóm cuối kỳ được khuyến nghị**
+
+#### Bối cảnh & Mục tiêu
+
+Project này **tích hợp toàn bộ kiến thức** từ chương 1 đến 11. Nhóm sinh viên đóng vai **AI Consultant Team** được thuê bởi một doanh nghiệp Việt Nam thực tế (startup, SME, tổ chức phi lợi nhuận, cơ quan chính phủ) để xây dựng kế hoạch triển khai AI.
+
+**Không yêu cầu mô hình hoàn hảo — yêu cầu tư duy kinh doanh và khả năng áp dụng AI đúng chỗ.**
+
+#### Yêu cầu bắt buộc
+
+**Phase 1: Empathize & Define (2 tuần)**
+
+- Phỏng vấn ít nhất **3 người dùng thực tế** (khách hàng, nhân viên, quản lý của doanh nghiệp được chọn).
+- Xây dựng **User Persona** (2 persona điển hình) với pain points cụ thể.
+- Viết **Problem Statement** theo format: *"[Persona] cần [nhu cầu] vì [lý do], nhưng hiện tại [rào cản]."*
+- Phân loại bài toán AI: Optimization? Insight? Solution? Discovery? (theo framework Ch.11).
+
+**Phase 2: Data Strategy (1 tuần)**
+
+- Xác định **dữ liệu cần có**: loại, nguồn, khối lượng, chất lượng hiện tại.
+- Đánh giá **data readiness**: thang điểm 1–5 cho mỗi nguồn dữ liệu.
+- Đề xuất **kế hoạch thu thập và làm sạch dữ liệu** với timeline.
+
+**Phase 3: MVP Prototype (2 tuần)**
+
+- Xây dựng **prototype** bằng một trong các công cụ:
+  - Streamlit app với mô hình ML đơn giản, HOẶC
+  - Jupyter Notebook demo end-to-end pipeline, HOẶC
+  - LLM-powered tool (chatbot, analysis tool)
+- Prototype phải **chạy được** và demo được cho người dùng thực tế.
+
+**Phase 4: Business Case & Pitch (1 tuần)**
+
+- Tính toán **ROI ước tính**: chi phí triển khai vs lợi ích kỳ vọng (tiết kiệm nhân công, tăng doanh thu, giảm lỗi...).
+- Xác định **rủi ro kỹ thuật và kinh doanh** (top 3 risks + mitigation plan).
+- Chuẩn bị **Pitch Deck 10 slides** theo cấu trúc:
+  1. Tên dự án & đội nhóm
+  2. Bối cảnh & vấn đề
+  3. User persona & insights
+  4. Giải pháp AI đề xuất
+  5. Demo prototype
+  6. Data strategy
+  7. Technical architecture
+  8. Business case (ROI)
+  9. Roadmap 6 tháng
+  10. Rủi ro & kế hoạch giảm thiểu
+
+#### Yêu cầu đầu ra (Deliverables)
+
+- [ ] **Báo cáo Design Thinking** (tối đa 20 trang) bao gồm Persona, Problem Statement, Journey Map
+- [ ] **Notebook / App prototype** chạy được (demo live)
+- [ ] **Pitch Deck** 10 slides (PowerPoint hoặc PDF)
+- [ ] **Video demo** 3 phút upload lên YouTube (unlisted)
+- [ ] **Phỏng vấn người dùng transcript** (bằng chứng đã thực hiện user research)
+
+#### Rubric chấm điểm
+
+| Tiêu chí | Điểm tối đa |
+|----------|------------|
+| User research chất lượng (phỏng vấn + persona) | 20 |
+| Problem statement rõ ràng, đúng loại bài toán AI | 15 |
+| Prototype chạy được, có ý nghĩa | 25 |
+| Business case & ROI analysis | 20 |
+| Pitch presentation (thuyết phục, đúng giờ) | 20 |
+| **Bonus:** Dùng dữ liệu thực từ doanh nghiệp thực tế | +10 |
+
+---
+
+## 📊 Bảng Tóm tắt 20 Project
+
+| # | Tên Project | Nhóm | Chương | Độ khó | Ngành phù hợt |
+|---|---|---|---|---|---|
+| 01 | Dự báo Doanh số Bán hàng | A | 3, 5 | ⭐⭐ | Kinh tế, QTKD |
+| 02 | Phân loại Khách hàng Rời bỏ | A | 3, 5 | ⭐⭐ | Kinh tế, Marketing |
+| 03 | Dự đoán Giá Nhà / Căn hộ | A | 3, 4, 5 | ⭐⭐ | Kinh tế, Tài chính |
+| 04 | Phát hiện Gian lận Thẻ Tín dụng | A | 4, 5 | ⭐⭐⭐ | Tài chính, Ngân hàng |
+| 05 | Xếp hạng Tín dụng (Credit Scoring) | A | 4, 5 | ⭐⭐⭐ | Tài chính, Ngân hàng |
+| 06 | Phân khúc Khách hàng RFM | B | 3, 6 | ⭐⭐ | Kinh tế, Marketing |
+| 07 | Phân tích Giỏ hàng & Gợi ý SP | B | 6 | ⭐⭐ | Kinh tế, TMĐT |
+| 08 | Phân cụm & Định vị Thị trường | B | 3, 6 | ⭐⭐⭐ | Kinh tế, Marketing |
+| 09 | Phân tích Cảm xúc Đánh giá SP | C | 7, 10 | ⭐⭐⭐ | Tất cả |
+| 10 | Chatbot Tư vấn Sinh viên (RAG) | C | 7, 10 | ⭐⭐⭐⭐ | HTTT, KHDT |
+| 11 | Tóm tắt Tin tức Tài chính | C | 7, 10 | ⭐⭐⭐ | Kinh tế, Tài chính |
+| 12 | Phân tích Xu hướng Tuyển dụng AI | C | 3, 7 | ⭐⭐⭐ | Tất cả |
+| 13 | Kiểm soát Chất lượng SP bằng Ảnh | D | 8, 9 | ⭐⭐⭐ | HTTT, KHDT |
+| 14 | Dự báo Giá Cổ phiếu (LSTM) | D | 9 | ⭐⭐⭐⭐ | Tài chính, KHDT |
+| 15 | Điểm danh bằng Nhận diện Khuôn mặt | D | 1, 9 | ⭐⭐⭐⭐ | HTTT, KHDT |
+| 16 | Hệ thống Gợi ý Cá nhân hóa | E | 6, 10 | ⭐⭐⭐ | HTTT, KHDT |
+| 17 | AI Agent Phân tích Tài chính | E | 10, 11 | ⭐⭐⭐⭐ | Tài chính, HTTT |
+| 18 | Dự báo Nhu cầu Chuỗi Cung ứng | E | 5, 9 | ⭐⭐⭐⭐ | Kinh tế, Logistics |
+| 19 | Phát hiện Nội dung Độc hại | E | 7, 10 | ⭐⭐⭐⭐ | HTTT, KHDT |
+| 20 | Kế hoạch Kinh doanh AI — Capstone | E | Tổng hợp | ⭐⭐⭐ | Tất cả |
+
+---
+
+## 💡 Gợi ý Phân công theo Đối tượng
+
+| Đối tượng | Project được khuyến nghị |
+|---|---|
+| **Kinh tế / Quản trị** (đa số) | 01, 02, 03, 06, 07, 08, 11, 20 |
+| **Tài chính / Ngân hàng** | 03, 04, 05, 11, 14, 17, 18 |
+| **HTTT Quản lý** | 07, 10, 13, 15, 16, 19 |
+| **Khoa học Dữ liệu** | 04, 12, 13, 14, 15, 18, 19 |
+| **Project nhóm cuối kỳ (bắt buộc)** | **#20** hoặc chọn 1 project ⭐⭐⭐⭐ |
+
+---
+
+*Lưu ý: Tất cả project yêu cầu notebook chạy được, báo cáo PDF và thuyết trình. Bonus điểm (+5 đến +10) cho nhóm dùng dữ liệu thực từ doanh nghiệp hoặc triển khai sản phẩm thực tế có người dùng.*

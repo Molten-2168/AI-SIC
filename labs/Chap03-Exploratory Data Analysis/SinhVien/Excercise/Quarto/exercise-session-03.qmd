@@ -5,6 +5,10 @@ author: "Sinh viên"
 date: today
 lang: vi
 format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
   pdf:
     documentclass: article
     papersize: a4
@@ -34,7 +38,7 @@ format:
 
 **Câu 4:** Tính chất của hàm Logarit: Nếu $x$ tăng từ $1.000$ lên $1.000.000$ (tăng 1000 lần), thì giá trị của $\log_{10}(x)$ tăng thêm bao nhiêu đơn vị?
 
-**Câu 5:** Hàm $y = e^x$ (Exponential function) và hàm $y = \ln(x)$ (Natural logarithm) có mối quan hệ Toán học như thế nào với nhau? 
+**Câu 5:** Hàm $y = e^x$ (Exponential function) và hàm $y = \ln(x)$ (Natural logarithm) có mối quan hệ Toán học như thế nào với nhau?
 
 ---
 
@@ -62,6 +66,7 @@ format:
 **Câu 13:** Dùng AI viết đoạn code để **xóa bỏ (drop)** tất cả các dòng có chứa bất kỳ giá trị `NaN` nào.
 
 **Câu 14:** Thay vì xoá, hãy viết lệnh để **điền (fill)** tất cả các ô bị `NaN` bằng con số `0`.
+
 **Câu 15:** Nhờ AI sinh code điền các ô `NaN` của cột thứ nhất bằng giá trị **Trung vị (Median)** của chính cột đó.
 
 **Câu 16:** Tạo một DataFrame có chứa 2 dòng giống hệt nhau (Duplicate). Viết lệnh dùng hàm `drop_duplicates()` để xoá dòng bị trùng.
@@ -92,9 +97,11 @@ format:
 **Câu 26:** Nếu sếp yêu cầu bạn "Tìm ra những giao dịch thẻ tín dụng có dấu hiệu lừa đảo". Tại sao khái niệm "Khoảng cách Euclidean lớn" (giữa giao dịch hiện tại và cụm giao dịch bình thường) lại chính là cốt lõi của bài toán này?
 
 **Câu 27:** Một lập trình viên viết: `df.drop_duplicates(subset=['So_dien_thoai'])`. Lệnh này có ý nghĩa nghiệp vụ gì trong việc làm sạch dữ liệu danh sách khách hàng?
+
 **Câu 28:** Khi cột dữ liệu có số âm, lệnh `np.log()` sẽ báo lỗi `RuntimeWarning: divide by zero / invalid value`. Liên kết với Câu 3 (Toán học), bạn giải thích lỗi này thế nào và đề xuất AI xử lý ra sao (Gợi ý: hàm `log1p`)?
 
 **Câu 29:** Nếu bạn cố tình điền toàn bộ dữ liệu `NaN` bằng số `-999` để làm dấu hiệu nhận biết, việc này sẽ phá hỏng thuật toán AI nào (Gợi ý: thuật toán dựa trên khoảng cách như K-Means hay thuật toán dựa trên luật rẽ nhánh như Decision Tree)?
+
 **Câu 30:** "Tính tuổi của khách hàng dựa trên Cột Năm sinh và Năm hiện tại" — Đây có phải là Feature Engineering không? Giải thích giá trị mang lại của việc này so với việc để máy học tự xử lý số năm sinh.
 
 **Câu 31:** Dựa trên công thức ở Câu 2. Tại sao nếu không chuẩn hoá (Scale), một đặc trưng có đơn vị là Tiền (VND - hàng triệu) sẽ hoàn toàn áp đảo đặc trưng Tuổi (Chỉ vài chục) khi tính khoảng cách Euclidean?

@@ -5,6 +5,10 @@ author: "Sinh viên"
 date: today
 lang: vi
 format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
   pdf:
     documentclass: article
     papersize: a4
